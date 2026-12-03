@@ -35,21 +35,3 @@ const observer = new IntersectionObserver(entries => {
 });
 
 sections.forEach(s => observer.observe(s));
-
-// ── Form submission feedback ─────────────────────────────
-document.querySelectorAll('.eval-form, .contact-form').forEach(form => {
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const btn = form.querySelector('button[type="submit"]');
-    const original = btn.textContent;
-    btn.textContent = "Submitted! We'll be in touch soon.";
-    btn.style.background = '#4d8a14';
-    btn.disabled = true;
-    setTimeout(() => {
-      btn.textContent = original;
-      btn.style.background = '';
-      btn.disabled = false;
-      form.reset();
-    }, 4000);
-  });
-});
