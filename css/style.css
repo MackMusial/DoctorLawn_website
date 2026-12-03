@@ -342,7 +342,7 @@ p { max-width: var(--measure); }
   letter-spacing: -0.01em;
 }
 .owner-sig::before { content: ""; width: 2rem; height: 2px; background: var(--green); }
-.owner-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-md); }
+.owner-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-md); background: var(--mist); }
 
 /* ── About: why choose ────────────────────────────────── */
 .why { background: var(--night); color: var(--on-dark); }
@@ -376,8 +376,8 @@ p { max-width: var(--measure); }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--s-8) var(--s-6);
 }
-.service { display: flex; flex-direction: column; padding-top: var(--s-5); border-top: 2px solid var(--ink); }
-.service-icon { width: 2rem; height: 2rem; margin-bottom: var(--s-5); color: var(--green-ink); stroke-width: 1.5; }
+.service { display: flex; flex-direction: column; }
+.service-photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: var(--s-5); border-radius: var(--radius-md); background: var(--mist); }
 .service h3 { margin-bottom: var(--s-3); }
 .service p { margin-bottom: var(--s-4); color: var(--text-mid); font-size: var(--text-small); }
 .ticks li { position: relative; padding-left: 1.6rem; font-size: var(--text-small); line-height: 1.45; }
@@ -451,6 +451,12 @@ p { max-width: var(--measure); }
 .gallery-item.is-portrait  { flex: 75 1 10.15rem; }
 .gallery-item img { width: 100%; border-radius: var(--radius-md); background: var(--mist); }
 .gallery-item figcaption { margin-top: var(--s-3); color: var(--text-soft); font-size: var(--text-small); }
+/* With JS, extra photos wait behind "See More Results"; without JS every photo shows and the button stays hidden. */
+.gallery-more { display: none; margin-top: var(--s-7); }
+.js .gallery-more { display: flex; }
+.js .gallery-grid:not(.is-expanded) .is-extra { display: none; }
+.btn-outline { background: transparent; color: var(--text); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn-outline:hover { background: var(--ink); color: var(--paper); }
 
 /* ── Videos ───────────────────────────────────────────── */
 .videos { background: var(--night); color: var(--on-dark); }
@@ -630,6 +636,7 @@ p { max-width: var(--measure); }
   .trust-row li, .trust-row li:first-child, .trust-row li + li { padding: var(--s-4) 0; border-left: 0; border-bottom: 1px solid var(--rule-dark); }
   .trust-row li:last-child { grid-column: 1 / -1; border-bottom: 0; }
   .why-mascot { max-width: 16rem; }
+  .owner-photo { max-width: 28rem; }
   .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-details { grid-template-columns: 1fr; gap: var(--s-4); }
 }
