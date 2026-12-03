@@ -217,7 +217,10 @@ p { max-width: var(--measure); }
   z-index: 100;
   background: var(--ink);
   border-bottom: 1px solid var(--rule-dark);
+  transition: background-color var(--dur-state) var(--ease-out), border-color var(--dur-state) var(--ease-out);
 }
+/* Transparent over the hero only once main.js is watching the sentinel (so a failed script keeps it solid). */
+.nav-ready:not(.menu-open) .site-header:not(.is-solid) { background-color: transparent; border-bottom-color: transparent; }
 .nav-inner {
   position: relative;
   display: flex;
@@ -303,11 +306,15 @@ p { max-width: var(--measure); }
 .call-bar { display: none; }
 
 /* ── Hero ─────────────────────────────────────────────── */
+/* The hero slides up under the sticky header so the header can sit transparent over it. */
 .hero {
+  position: relative;
+  margin-top: calc(-1 * var(--nav-h) - 1px);
   color: var(--on-dark);
   background: linear-gradient(180deg, #16240e 0%, #0e170b 55%, var(--night) 100%);
-  padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) 0;
+  padding-block: calc(var(--nav-h) + clamp(3.5rem, 2rem + 6vw, 7rem)) 0;
 }
+.nav-sentinel { position: absolute; top: calc(var(--nav-h) + 1.5rem); left: 0; width: 1px; height: 1px; pointer-events: none; }
 .hero-inner {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.4fr);
@@ -316,6 +323,7 @@ p { max-width: var(--measure); }
 }
 .hero h1 { text-transform: uppercase; margin-bottom: var(--s-5); font-stretch: 106%; }
 .h1-line { display: block; }
+.h1-line > span { display: block; }
 .h1-line--accent { color: var(--green); }
 .hero-sub {
   font-size: var(--text-lead);
@@ -623,6 +631,29 @@ p { max-width: var(--measure); }
   padding-top: var(--s-5);
   border-top: 1px solid var(--rule-dark);
   font-size: 0.8125rem;
+}
+
+/* ── Motion ───────────────────────────────────────────── */
+/* Focal moment, "the fresh-cut stripe": the white line rises from behind its mask,
+   then the green line is cut in left to right. CSS so it starts with first paint;
+   the CTA, sub-copy and trust row never animate. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .js .h1-line { overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .js .h1-line:first-child > span { animation: line-rise 600ms var(--ease-out) both; }
+  .js .h1-line--accent > span { animation: stripe-cut var(--dur-focal) var(--ease-out) 120ms both; }
+}
+@keyframes line-rise { from { transform: translateY(105%); } }
+@keyframes stripe-cut { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* Reduced motion: nothing moves; state changes become short crossfades. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-property: opacity, color, background-color, border-color, text-decoration-color, visibility !important;
+    transition-duration: 150ms !important;
+    transition-delay: 0s !important;
+  }
 }
 
 /* ── Responsive ───────────────────────────────────────── */

@@ -43,6 +43,17 @@
     compact.addEventListener('change', e => { if (!e.matches) setOpen(false, { returnFocus: false }); });
   }
 
+  // ── Header: transparent over the hero, solid once the page scrolls ──
+  // An observer on a sentinel, not a scroll listener: no per-frame layout reads.
+  const header = document.querySelector('.site-header');
+  const sentinel = document.querySelector('.nav-sentinel');
+  if (header && sentinel && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      header.classList.toggle('is-solid', !entry.isIntersecting);
+    }, { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` }).observe(sentinel);
+    root.classList.add('nav-ready');
+  }
+
   // ── Scroll-spy: mark the section in view ──────────────
   const navAnchors = [...document.querySelectorAll('.nav-links a[href^="#"]')];
   const byId = new Map(navAnchors.map(a => [a.getAttribute('href').slice(1), a]));
