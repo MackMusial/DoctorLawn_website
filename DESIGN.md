@@ -1,79 +1,90 @@
 ---
 name: DoctorLawn
-description: Owner-operated lawn fertilization and restoration, Southeast Michigan
+description: Owner-operated lawn fertilization and restoration, Downriver Michigan
 colors:
   doctorlawn-green: "#78BE20"
-  green-hover: "#69aa1c"
-  green-deep: "#4d8a14"
-  ink-black: "#0c0c0c"
-  night-field: "#141414"
+  green-press: "#69aa1c"
+  green-ink: "#4d7a15"
+  ink: "#0c0c0c"
+  night: "#141414"
   charcoal: "#1d1d1d"
-  graphite: "#2a2a2a"
   paper: "#ffffff"
-  mist: "#f6f6f6"
-  text-ink: "#111111"
+  mist: "#f4f6f0"
+  text: "#111111"
   text-mid: "#444444"
-  text-light: "#888888"
-  rule: "#e0e0e0"
+  text-soft: "#5c5c5c"
+  rule: "#d9ddd2"
 typography:
   display:
-    fontFamily: "Segoe UI, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 5vw, 3.4rem)"
+    fontFamily: "Archivo, Archivo Fallback, system-ui, sans-serif"
+    fontSize: "clamp(2.5rem, 1.6rem + 4vw, 4.75rem)"
     fontWeight: 800
-    lineHeight: 1.1
+    lineHeight: 0.98
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 106"
   headline:
-    fontFamily: "Segoe UI, system-ui, sans-serif"
-    fontSize: "clamp(1.6rem, 3vw, 2.4rem)"
+    fontFamily: "Archivo, Archivo Fallback, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 1.45rem + 2.4vw, 3.25rem)"
     fontWeight: 800
-    lineHeight: 1.2
-    letterSpacing: "0.04em"
+    lineHeight: 1.04
+    letterSpacing: "-0.015em"
+    fontVariation: "'wdth' 108"
   title:
-    fontFamily: "Segoe UI, system-ui, sans-serif"
-    fontSize: "1.2rem"
-    fontWeight: 800
-    lineHeight: 1.2
-  body:
-    fontFamily: "Segoe UI, system-ui, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.65
-  label:
-    fontFamily: "Segoe UI, system-ui, sans-serif"
-    fontSize: "0.95rem"
+    fontFamily: "Archivo, Archivo Fallback, system-ui, sans-serif"
+    fontSize: "1.375rem"
     fontWeight: 700
-    letterSpacing: "0.05em"
+    lineHeight: 1.2
+    fontVariation: "'wdth' 104"
+  body:
+    fontFamily: "Archivo, Archivo Fallback, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  label:
+    fontFamily: "Archivo, Archivo Fallback, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 700
+    letterSpacing: "0.08em"
+    fontVariation: "'wdth' 110"
 rounded:
   sm: "4px"
-  md: "8px"
-  lg: "10px"
-  pill: "50%"
+  md: "12px"
 spacing:
-  section: "5rem"
-  container-gutter: "1.5rem"
-  grid-gap: "1.75rem"
+  s-1: "0.25rem"
+  s-2: "0.5rem"
+  s-3: "0.75rem"
+  s-4: "1rem"
+  s-5: "1.5rem"
+  s-6: "2rem"
+  s-7: "3rem"
+  s-8: "4rem"
+  s-9: "6rem"
+  section: "clamp(4.5rem, 3rem + 6vw, 8rem)"
+  gutter: "clamp(1.25rem, 0.8rem + 2vw, 2.5rem)"
 components:
   button-primary:
     backgroundColor: "{colors.doctorlawn-green}"
-    textColor: "{colors.ink-black}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
     rounded: "{rounded.sm}"
-    padding: "0.85rem 2.2rem"
+    padding: "0.875rem 1.5rem"
+    height: "3rem"
   button-primary-hover:
-    backgroundColor: "{colors.green-hover}"
-  button-outline-light:
+    backgroundColor: "{colors.green-press}"
+  button-outline:
     backgroundColor: "transparent"
-    textColor: "{colors.paper}"
+    textColor: "{colors.text}"
+    typography: "{typography.label}"
     rounded: "{rounded.sm}"
-    padding: "0.85rem 2.2rem"
-  card:
-    backgroundColor: "{colors.paper}"
-    rounded: "{rounded.md}"
-    padding: "2rem 1.5rem"
+    padding: "0.875rem 1.5rem"
   nav:
-    backgroundColor: "{colors.ink-black}"
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
+    height: "4.25rem"
+  call-bar:
+    backgroundColor: "{colors.ink}"
+    height: "3rem"
 ---
-
-<!-- SNAPSHOT: captures the system as it stood on 2026-12-03, before the redesign branch. Refresh with $impeccable document after the refinement ships. -->
 
 # Design System: DoctorLawn
 
@@ -81,104 +92,115 @@ components:
 
 **Creative North Star: "The Fresh-Cut Stripe"**
 
-A dark, confident field with one clean green line cut through it. DoctorLawn's identity is near-black with one bright, slightly yellow lawn green (#78BE20), so it reads like a freshly mowed stripe against the shade. The brand is tidy and proud of its work. The owner's real van, the doctor mascot and the "Green Grass Bare Feet" graphic carry the personality, so the surrounding system has to stay plain and sturdy and not compete with them.
+A dark, confident field cut by one clean green line. The page alternates near-black bands with paper and a faintly green-tinted mist. Green appears only where it marks something: the action, the accent word of a heading, a tick, a focus ring. Everything else is structure: heavy expanded headlines, ruled lists instead of cards, generous section rhythm. The real assets (Jeff's photo, the mascot, real lawn photos, the Green Grass Bare Feet graphic) carry the personality; the system stays sturdy and plain around them.
 
-Today the system expresses that intent only partly. Dark bands (hero, "Why Choose", contact, footer) alternate with white and light-grey bands of centered card grids. Type comes from the visitor's OS (Segoe UI, Segoe Script, Georgia), and icons come from a Font Awesome webfont plus Unicode glyphs (✓ ★ ▶). Every content section repeats the same move: a centered uppercase heading with a green second word, a centered subtitle, then a grid of white cards that lift on hover.
+The page is built for one action, a text or call to 313-487-4949. That action is always one tap away: in the hero, after Services and About, in Contact, and on phones in a bottom bar.
 
 **Key Characteristics:**
-- Near-black and one green: no secondary or tertiary hues apart from third-party social brand colors.
-- Two-tone headings: the trailing word of each heading is set in green.
-- Uppercase, heavy (800) headlines with slight positive tracking.
-- Solid green buttons with near-black text and firm 4px corners.
-- Dark and light bands alternate, with no other variation in section treatment.
+- Near-black plus one green; no other hues except photography.
+- Archivo variable: heavy and expanded for display, normal width for reading.
+- Ruled lists and hairlines instead of cards and shadows.
+- Section treatments vary (split, dark band, ruled grid, steps on a line, justified photos, featured quote, display phone number).
+- One authored motion moment; everything else is quiet.
 
 ## Colors
 
-One loud accent on a neutral black-to-white ramp.
+One loud accent on a neutral ramp, with a dark-green ink for green text on light surfaces.
 
 ### Primary
-- **DoctorLawn Green** (#78BE20): the brand accent. It's used for button fills, the trailing heading word, the phone number, check bullets, the nav underline, trust-badge discs and the hero badge. It's strong on dark surfaces (about 9.6:1 on ink-black) and **fails on white (about 2.3:1)**, which is where it's currently used for heading accents and the owner title.
-- **Mown Green** (#69aa1c): the hover state for green fills.
-- **Deep Turf** (#4d8a14): declared but barely used (the old form-success state).
+- **DoctorLawn Green** (#78BE20): button fills (always with ink text), accent words and icons on dark bands, focus rings on dark. 8.6:1 on ink. Never text on light surfaces (2.3:1).
+- **Green Press** (#69aa1c): hover/press state of green fills.
+- **Green Ink** (#4d7a15): green *text* and icons on light surfaces, and focus rings there. 5.1:1 on paper, 4.7:1 on mist.
 
 ### Neutral
-- **Ink Black** (#0c0c0c): the nav and footer background, and the text on green buttons.
-- **Night Field** (#141414): the dark section bands ("Why Choose" and contact).
-- **Charcoal** (#1d1d1d) and **Graphite** (#2a2a2a): the trust strip, placeholder tiles and dark gradients.
-- **Paper** (#ffffff) and **Mist** (#f6f6f6): the light section bands and card surfaces.
-- **Text Ink** (#111111), **Text Mid** (#444444) and **Text Light** (#888888): body text on light surfaces.
-- **Rule** (#e0e0e0): card borders.
+- **Ink** (#0c0c0c): header, footer, mobile call bar, text on green.
+- **Night** (#141414): dark bands (Why Choose, social links, Contact).
+- **Charcoal** (#1d1d1d): hover surface on dark lists, video placeholder background.
+- **Paper** (#ffffff) and **Mist** (#f4f6f0): light bands; mist is tinted toward the brand green.
+- **Text** (#111111), **Text Mid** (#444444), **Text Soft** (#5c5c5c, captions): body text on light surfaces, all ≥ 6.6:1.
+- **Rule** (#d9ddd2) on light, white at 14% on dark: hairlines that do the work cards used to.
+- On dark, secondary text is white at 76% (body) or 64% (footer), both ≥ 6.9:1.
 
 ### Named Rules
-**The Stripe Rule.** Green is the cut line, not the lawn. It marks the action and the accent word, and it never floods a surface.
+**The Stripe Rule.** Green is the cut line, not the lawn. It marks the action and the accent word and never floods a surface.
+
+**The Ink-on-Green Rule.** Text on a green fill is always ink. White on green fails contrast.
 
 ## Typography
 
-**Display Font:** Segoe UI (with system-ui, sans-serif)
-**Body Font:** Segoe UI (with system-ui, sans-serif)
-**Accent Fonts:** Segoe Script (the owner's signature) and Georgia (a decorative quote mark)
+**Display and body font:** Archivo variable (wght 400–900, wdth 100–115), self-hosted as a 30 KB woff2 subset, preloaded, `font-display: swap`, with a metric-matched Arial fallback ("Archivo Fallback").
 
-**Character:** Generic system text set heavy and uppercase for headlines. It has no family of its own, so it renders differently on Windows, macOS and Android.
+**Character:** A sturdy grotesque that reads like truck-side lettering when set heavy and wide, and stays plain and readable at normal width.
 
 ### Hierarchy
-- **Display** (800, clamp(2rem, 5vw, 3.4rem), 1.1, uppercase): the hero h1 only.
-- **Headline** (800, clamp(1.6rem, 3vw, 2.4rem), 1.2, uppercase, 0.04em): section titles, centered.
-- **Title** (800, 1.1–1.2rem, 1.2): card headings.
-- **Body** (400, 0.9–1.1rem, 1.65): card copy and subtitles. There's no max line length set.
-- **Label** (600–700, 0.78–0.95rem, 0.05–0.1em, uppercase): buttons, the hero badge and the trust-badge captions.
+- **Display** (800, wdth 106–112, clamp(2.5rem → 4.75rem), 0.98, uppercase): the hero h1 only.
+- **Headline** (800, wdth 108, clamp(2rem → 3.25rem), 1.04, sentence case): section h2s. The trailing word takes the accent color.
+- **Title** (700, wdth 104, 1.375rem, 1.2): service names, steps, featured labels.
+- **Lead** (400, clamp(1.125rem → 1.3125rem), 1.5): hero sub-copy, section intros, owner quote.
+- **Body** (400, 1.0625rem, 1.6, 65ch measure): running text.
+- **Small** (0.9375rem): service descriptions, captions, footer.
+- **Label** (700, wdth 110, 0.8125rem, 0.08em, uppercase): buttons and footer headings.
+- **Phone** (900, wdth 115, clamp(2.25rem → 6rem), tabular numerals): the contact phone number.
+
+### Named Rules
+**The One Family Rule.** Archivo does every job by varying weight and width. No second family, no faux italics (`font-synthesis: none`).
 
 ## Layout
 
-A single centered container of 1140px with 1.5rem gutters. Sections use 5rem vertical padding throughout. Content grids use `auto-fit` / `auto-fill` with minmax(220–300px) columns and a 1.25–1.75rem gap. Two-column splits (hero, owner, "Why Choose") collapse to one column at 960px, and the hero graphic is hidden below that width. At 768px the nav links collapse into a hamburger dropdown and the nav phone number is hidden. The sticky nav is 68px tall, matched by `scroll-margin-top`. Spacing values are ad hoc rem values, not a tokenized scale.
+A centered container of 72rem with fluid gutters (1.25–2.5rem). Sections use fluid vertical padding (4.5–8rem). Spacing follows a 4px-based scale (`--s-1` … `--s-9`). Section heads are left-aligned (title, then a ≤52ch intro). Grids collapse at content-driven breakpoints: 1080px (nav becomes a menu), 960px (3→2 columns), 900px (splits stack), 768px (call bar appears), 600px (single column). The hero sits under a transparent sticky header that turns solid on scroll. Gallery rows are justified: each photo's flex-grow follows its aspect ratio, so mixed landscape/portrait rows share one height.
 
 ## Elevation & Depth
 
-Lifted. Every card carries an ambient shadow at rest and a deeper shadow on hover, plus a translateY(-4px) lift. Depth is decorative rather than structural, because cards are never interactive apart from their call buttons.
+Flat. There are no shadows. Depth comes from tonal bands (ink, night, mist, paper) and hairline rules. Photos carry a 12px radius and nothing else.
 
-### Shadow Vocabulary
-- **Card rest** (`box-shadow: 0 2px 12px rgba(0,0,0,0.14)`): every card and gallery tile.
-- **Card hover** (`box-shadow: 0 8px 24px rgba(0,0,0,0.14)`): paired with the hover lift.
-- **Photo lift** (`box-shadow: 0 8px 32px rgba(0,0,0,0.14)`): the van photo.
-- **Graphic drop** (`filter: drop-shadow(0 6px 24px rgba(0,0,0,0.5))`): the hero tagline PNG.
+### Named Rules
+**The Hairline Rule.** Separate with a 1px rule or a tonal band, never a card and a shadow.
 
 ## Shapes
 
-Firm and slightly softened. Buttons have 4px corners, cards and tiles 8px, and photos 10px. Icon discs (trust badges, check bullets, play buttons) are full circles. There's a 4px green left rule on the owner quote and a 2px green bottom rule under the nav.
+Firm and slightly softened: 4px on buttons, controls and social squares; 12px on photos and the social-channel panel; full circles only for the step numerals. Ruled tops (2px ink or 1px rule) mark list items.
 
 ## Components
 
 ### Buttons
 Sturdy and direct: buttons should feel like tools.
-- **Shape:** firm corners (4px).
-- **Primary:** a DoctorLawn Green fill with Ink Black text, uppercase 700 type at 0.95rem with 0.05em tracking, and 0.85rem × 2.2rem padding.
-- **Hover / Focus:** the fill steps to Mown Green and the button scales to 0.98 on press. **There is no custom focus style.**
-- **Outline (light):** a transparent fill with a 2px white border that fills white on hover. Used on dark backgrounds only.
-
-### Cards / Containers
-- **Corner Style:** 8px.
-- **Background:** Paper, with a 1px Rule border.
-- **Shadow Strategy:** "Card rest" at rest, "Card hover" plus a 4px lift on hover.
-- **Internal Padding:** 1.5–2rem.
-- **Variants:** service card (dark icon header plus body, list and button), feature card (centered icon and text), testimonial card (stars, italic quote, author, and a faint green quote mark).
+- **Shape:** 4px corners, min-height 3rem (3.5rem for the hero).
+- **Primary:** green fill, ink label, uppercase label type, leading icon (message for texting, phone for calling).
+- **Outline:** transparent with a 2px inset ink ring; fills ink on hover. Used for "See More Results".
+- **States:** hover steps the fill to Green Press (200 ms), press scales to 0.98 (120 ms), focus shows a 3px ring offset 3px (green ink on light, brand green on dark).
+- **Text link with arrow:** underlined at 0.35em offset; the arrow nudges 3px on hover.
 
 ### Navigation
-- **Style:** a sticky Ink Black bar with a 2px green bottom rule. The logo is the mascot plus a two-tone "DoctorLawn" wordmark, followed by the green phone number, then the links.
-- **States:** links are white at 85% opacity. Hover and active turn the text green with a 10% green tint. The last link is a solid green "Contact Us" button.
-- **Mobile:** below 768px a three-bar toggle shows or hides a dropdown. It has no aria-expanded, no animation and no focus management.
+- **Desktop:** logo (mascot face + two-tone wordmark), links, green "Contact Us" button, green phone number. Active section underlined in green via scroll-spy (`aria-current`).
+- **≤1080px:** a disclosure menu (aria-expanded, Esc/outside click close, focus moves in and back). Opens 350 ms, closes 245 ms. Without JS, links show as a swipeable row.
 
-### Trust Strip
-A row of five circular green icon discs on Charcoal, each with a two-line uppercase caption.
+### Mobile call bar
+On phones (≤768px), a fixed bottom bar: green "Text Jeff" (`sms:`) and outlined "Call 313-487-4949" (`tel:`), safe-area aware, visible from first paint.
+
+### Lists
+- **Check list / trust row:** icon + text on hairline rules.
+- **Services:** photo (3:2), title, description, ticked list; one CTA after the grid.
+- **Steps:** ordered list; ink numerals with green digits on a connecting line (horizontal desktop, vertical phone).
+- **Quotes:** one featured quote at display size, then a 3-column typographic grid; attribution with a green dash. No stars.
+
+## Motion
+
+- **Focal:** "the fresh-cut stripe". The white headline line rises from behind its mask (600 ms), then the green line is cut in left to right with clip-path (700 ms). CSS only, so it starts with first paint.
+- **Reveals:** list groups only, 16px rise + fade, 500 ms, once, 60 ms stagger capped at 360 ms (Motion 14.14.0, `js/motion.js`). Nothing is hidden unless the script runs.
+- **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)` everywhere. Exits about 30% faster than entrances.
+- **Reduced motion:** nothing moves, and state changes become 150 ms crossfades.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the near-black and DoctorLawn Green (#78BE20) pairing as the whole identity.
-- **Do** put near-black text on green fills. Never white on green.
-- **Do** keep buttons firm-cornered (4px), solid and direct.
-- **Do** let the real assets (van, mascot, Green Grass Bare Feet graphic) carry the personality.
+- **Do** use Green Ink (#4d7a15) for any green text on paper or mist.
+- **Do** put ink text on green fills.
+- **Do** make every button's action explicit, and keep the phone number one tap away.
+- **Do** add photos with the commented `<figure>` template in the gallery; run images through `images/opt/` variants when convenient.
+- **Do** keep content visible without JavaScript; motion may only hide what it is about to reveal.
 
 ### Don't:
-- **Don't** set #78BE20 text on white or Mist. It's about 2.3:1, which fails WCAG.
-- **Don't** use white text on a green fill. That fails contrast too.
-- **Don't** use Unicode glyphs or emoji as icons.
-- **Don't** show placeholder tiles for photos or videos that don't exist.
+- **Don't** set #78BE20 text on white or mist (2.3:1).
+- **Don't** add cards with shadows, hover lifts, eyebrow labels above headings, or Unicode glyph icons.
+- **Don't** add a second font family or animate a second "hero moment".
+- **Don't** show placeholders for photos or videos that don't exist.

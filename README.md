@@ -1,6 +1,6 @@
 # DoctorLawn – Website
 
-Static informational website for **DoctorLawn**, a professional fertilization and lawn restoration service based in Southeast Michigan (Wayne, Monroe, and Oakland counties).
+Static website for **DoctorLawn**, a professional fertilization and lawn restoration service serving Downriver Michigan. Live at https://doctorlawn.com (Netlify deploys the `main` branch automatically).
 
 ## Structure
 
@@ -12,24 +12,36 @@ website/
 ├── css/
 │   └── style.css       # All styles — responsive, black/green brand palette
 ├── js/
-│   └── main.js         # Navigation toggle and scroll behavior
-└── images/
-    ├── doctor-mascot.jpg        # Doctor mascot character
-    ├── van.jpg                  # DoctorLawn service van
-    └── green-grass-bare-feet.png  # Brand tagline graphic (transparent)
+│   ├── main.js         # Menu, scroll-spy, header state, gallery toggle (no dependencies)
+│   └── motion.js       # List reveals with Motion 14.14.0 (ES module from jsDelivr)
+├── fonts/              # Archivo variable woff2 (self-hosted) + OFL license
+├── images/             # Original photos and brand assets
+│   └── opt/            # Generated AVIF/WebP/JPEG sizes used by the page
+├── robots.txt, sitemap.xml, llms.txt   # Search and AI discoverability
+├── favicon.svg, favicon.ico, apple-touch-icon.png
+├── PRODUCT.md          # Who the site is for and the facts it may state
+└── DESIGN.md           # The design system as shipped
 ```
+
+### Adding a gallery photo
+
+Copy the commented `<figure>` block in the Gallery section of `index.html`, point it at your photo in `images/`, set its real width/height and alt text, and add `is-extra` if it should sit under "See More Results". A plain `<img>` works; the AVIF/WebP `<picture>` sets are an optional speed-up.
+
+### Adding a video
+
+Uncomment the `video-grid` block in the `#videos` section and replace `VIDEO_ID` with the YouTube video's ID.
 
 ## Sections
 
 | Anchor | Content |
 |--------|---------|
 | `#home` | Hero — tagline, phone CTA, brand graphic |
-| `#about` | Owner bio (Jeff Musial) + service van photo, Why Choose section |
-| `#services` | Six service cards — fertilization, weed control, restoration, etc. |
-| `#gallery` | Photo gallery placeholders |
-| `#videos` | Video placeholders + social follow links |
+| `#about` | Owner bio (Jeff Musial) + owner photo, Why Choose section |
+| `#services` | Five services with photos, one text/call button |
+| `#gallery` | Real lawn photos with a "See More Results" toggle |
+| `#videos` | Social channel links (video embed template ready) |
 | `#testimonials` | Six customer reviews |
-| `#contact` | Phone, email, hours, location, social links |
+| `#contact` | Phone, email, service area |
 
 ## Running Locally
 
@@ -97,10 +109,10 @@ Popular providers (~$3–$10/month): **Bluehost**, **SiteGround**, **HostGator**
 - Single-page with smooth scroll anchor navigation
 - Responsive layout with mobile hamburger nav
 - CSS custom properties for the brand color palette
-- Font Awesome 6 for social icons
+- Inline SVG icons (Lucide + Simple Icons), self-hosted Archivo font, Motion for list reveals
 
 ## Contact
 
 - **Phone:** 313-487-4949
-- **Email:** jeff@doclawn.com
-- **Service Area:** Wayne · Monroe · Oakland Counties, Southeast Michigan
+- **Email:** jeff@doctorlawn.com
+- **Service Area:** Downriver Michigan

@@ -4,21 +4,86 @@
   "title": "Design System: DoctorLawn",
   "extensions": {
     "colorMeta": {
-      "doctorlawn-green": { "role": "primary", "displayName": "DoctorLawn Green", "canonical": "#78BE20" },
-      "ink-black": { "role": "neutral", "displayName": "Ink Black", "canonical": "#0c0c0c" },
-      "night-field": { "role": "neutral", "displayName": "Night Field", "canonical": "#141414" },
-      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#ffffff" }
+      "doctorlawn-green": {
+        "role": "primary",
+        "displayName": "DoctorLawn Green",
+        "canonical": "#78BE20"
+      },
+      "green-ink": {
+        "role": "primary",
+        "displayName": "Green Ink (text on light)",
+        "canonical": "#4d7a15"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0c0c0c"
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#141414"
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#f4f6f0"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff"
+      }
     },
-    "shadows": [
-      { "name": "card-rest", "value": "0 2px 12px rgba(0,0,0,0.14)", "purpose": "All cards at rest." },
-      { "name": "card-hover", "value": "0 8px 24px rgba(0,0,0,0.14)", "purpose": "Card hover lift." }
-    ],
+    "shadows": [],
     "motion": [
-      { "name": "state", "value": "0.2s ease", "purpose": "Hover color and lift transitions." }
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every transition and animation."
+      },
+      {
+        "name": "press",
+        "value": "120ms",
+        "purpose": "Press feedback."
+      },
+      {
+        "name": "state",
+        "value": "200ms",
+        "purpose": "Hover and state."
+      },
+      {
+        "name": "menu",
+        "value": "350ms in / 245ms out",
+        "purpose": "Mobile menu."
+      },
+      {
+        "name": "focal",
+        "value": "600-700ms",
+        "purpose": "Hero stripe moment only."
+      }
     ],
     "breakpoints": [
-      { "name": "tablet", "value": "960px" },
-      { "name": "mobile", "value": "768px" }
+      {
+        "name": "menu",
+        "value": "1080px"
+      },
+      {
+        "name": "columns",
+        "value": "960px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "call-bar",
+        "value": "768px"
+      },
+      {
+        "name": "single",
+        "value": "600px"
+      }
     ]
   },
   "components": [
@@ -26,30 +91,56 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Solid green call button with near-black text.",
-      "html": "<a class=\"ds-btn-primary\" href=\"#\">Call Us: 313-487-4949</a>",
-      "css": ".ds-btn-primary{display:inline-block;background:#78BE20;color:#0c0c0c;border:2px solid #78BE20;padding:.85rem 2.2rem;border-radius:4px;font-weight:700;font-size:.95rem;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;transition:background .2s}.ds-btn-primary:hover{background:#69aa1c;border-color:#69aa1c}.ds-btn-primary:focus-visible{outline:2px solid #fff;outline-offset:2px}"
+      "description": "Green fill, ink label, uppercase Archivo label.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Text or Call Us: 313-487-4949</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;min-height:3rem;padding:.875rem 1.5rem;background:#78BE20;color:#0c0c0c;border-radius:4px;font:700 .8125rem/1.2 Archivo,Arial,sans-serif;font-stretch:110%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background-color .2s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#69aa1c}.ds-btn:focus-visible{outline:3px solid #4d7a15;outline-offset:3px}"
     },
     {
-      "name": "Navigation",
-      "kind": "nav",
-      "refersTo": "nav",
-      "description": "Sticky near-black bar with green rule and two-tone wordmark.",
-      "html": "<nav class=\"ds-nav\"><span class=\"ds-logo\">Doctor<b>Lawn</b></span><a href=\"#\">Services</a><a href=\"#\">About</a></nav>",
-      "css": ".ds-nav{display:flex;gap:1rem;align-items:center;background:#0c0c0c;border-bottom:2px solid #78BE20;padding:.75rem 1.5rem}.ds-logo{color:#fff;font-weight:800;font-size:1.5rem}.ds-logo b{color:#78BE20}.ds-nav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.9rem}.ds-nav a:hover{color:#78BE20}"
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Inset ink ring; fills ink on hover.",
+      "html": "<button class=\"ds-btn-o\">See More Results</button>",
+      "css": ".ds-btn-o{min-height:3rem;padding:.875rem 1.5rem;background:none;border:0;box-shadow:inset 0 0 0 2px #0c0c0c;color:#111;border-radius:4px;font:700 .8125rem/1.2 Archivo,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.ds-btn-o:hover{background:#0c0c0c;color:#fff}"
     },
     {
-      "name": "Card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "White card with border, ambient shadow, hover lift.",
-      "html": "<div class=\"ds-card\"><h3>Lawn Fertilization</h3><p>Nutrient-rich treatments designed for Michigan lawns.</p></div>",
-      "css": ".ds-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem 1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.14);transition:transform .2s,box-shadow .2s}.ds-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.14)}"
+      "name": "Ruled Service",
+      "kind": "custom",
+      "description": "Service entry: title, copy and ticked list on hairlines (no card).",
+      "html": "<div class=\"ds-svc\"><h3>Weed Control</h3><p>Pre- and post-emergent programs.</p></div>",
+      "css": ".ds-svc{font-family:Archivo,Arial,sans-serif;border-top:1px solid #d9ddd2;padding-top:1rem;max-width:22rem}.ds-svc h3{font-size:1.375rem;font-weight:700;margin:0 0 .5rem}.ds-svc p{color:#444;font-size:.9375rem;margin:0}"
     }
   ],
   "narrative": {
     "northStar": "The Fresh-Cut Stripe",
-    "keyCharacteristics": ["Near-black and one green", "Two-tone headings", "Uppercase heavy headlines", "Solid green buttons, firm corners", "Alternating dark/light bands"],
-    "rules": [{ "name": "The Stripe Rule", "body": "Green is the cut line, not the lawn. It marks the action and the accent word; it never floods a surface.", "section": "colors" }]
+    "keyCharacteristics": [
+      "Near-black and one green",
+      "Two-tone headings",
+      "Uppercase heavy headlines",
+      "Solid green buttons, firm corners",
+      "Alternating dark/light bands"
+    ],
+    "rules": [
+      {
+        "name": "The Stripe Rule",
+        "body": "Green is the cut line, not the lawn. It marks the action and the accent word and never floods a surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-on-Green Rule",
+        "body": "Text on a green fill is always ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Archivo does every job by varying weight and width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Separate with a 1px rule or a tonal band, never a card and a shadow.",
+        "section": "elevation"
+      }
+    ]
   }
 }
