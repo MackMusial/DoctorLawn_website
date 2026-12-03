@@ -1,0 +1,146 @@
+{
+ "images/green-grass-bare-feet-trim.png": {
+  "sizes": "(max-width: 900px) 14rem, 20rem",
+  "avif": "images/opt/green-grass-bare-feet-trim-396.avif 396w",
+  "webp": "images/opt/green-grass-bare-feet-trim-396.webp 396w",
+  "fb": "images/opt/green-grass-bare-feet-trim-396.png 396w",
+  "src": "images/opt/green-grass-bare-feet-trim-396.png",
+  "w": 396,
+  "h": 174
+ },
+ "images/mascot-face-80.jpg": {
+  "sizes": "40px",
+  "avif": "images/opt/mascot-face-80-80.avif 80w",
+  "webp": "images/opt/mascot-face-80-80.webp 80w",
+  "fb": "images/opt/mascot-face-80-80.jpg 80w",
+  "src": "images/opt/mascot-face-80-80.jpg",
+  "w": 80,
+  "h": 80
+ },
+ "images/doctor-mascot.jpg": {
+  "sizes": "(max-width: 900px) 256px, 416px",
+  "avif": "images/opt/doctor-mascot-416.avif 416w, images/opt/doctor-mascot-832.avif 832w",
+  "webp": "images/opt/doctor-mascot-416.webp 416w, images/opt/doctor-mascot-832.webp 832w",
+  "fb": "images/opt/doctor-mascot-416.jpg 416w, images/opt/doctor-mascot-832.jpg 832w",
+  "src": "images/opt/doctor-mascot-832.jpg",
+  "w": 832,
+  "h": 832
+ },
+ "images/jeff-owner.jpg": {
+  "sizes": "(max-width: 500px) 92vw, (max-width: 900px) 448px, 528px",
+  "avif": "images/opt/jeff-owner-480.avif 480w, images/opt/jeff-owner-900.avif 900w",
+  "webp": "images/opt/jeff-owner-480.webp 480w, images/opt/jeff-owner-900.webp 900w",
+  "fb": "images/opt/jeff-owner-480.jpg 480w, images/opt/jeff-owner-900.jpg 900w",
+  "src": "images/opt/jeff-owner-900.jpg",
+  "w": 900,
+  "h": 1125
+ },
+ "images/service-fertilization.jpg": {
+  "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px",
+  "avif": "images/opt/service-fertilization-400.avif 400w, images/opt/service-fertilization-720.avif 720w",
+  "webp": "images/opt/service-fertilization-400.webp 400w, images/opt/service-fertilization-720.webp 720w",
+  "fb": "images/opt/service-fertilization-400.jpg 400w, images/opt/service-fertilization-720.jpg 720w",
+  "src": "images/opt/service-fertilization-720.jpg",
+  "w": 720,
+  "h": 480
+ },
+ "images/service-weed-control.jpg": {
+  "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px",
+  "avif": "images/opt/service-weed-control-400.avif 400w, images/opt/service-weed-control-720.avif 720w",
+  "webp": "images/opt/service-weed-control-400.webp 400w, images/opt/service-weed-control-720.webp 720w",
+  "fb": "images/opt/service-weed-control-400.jpg 400w, images/opt/service-weed-control-720.jpg 720w",
+  "src": "images/opt/service-weed-control-720.jpg",
+  "w": 720,
+  "h": 480
+ },
+ "images/service-restoration.jpg": {
+  "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px",
+  "avif": "images/opt/service-restoration-400.avif 400w, images/opt/service-restoration-720.avif 720w",
+  "webp": "images/opt/service-restoration-400.webp 400w, images/opt/service-restoration-720.webp 720w",
+  "fb": "images/opt/service-restoration-400.jpg 400w, images/opt/service-restoration-720.jpg 720w",
+  "src": "images/opt/service-restoration-720.jpg",
+  "w": 720,
+  "h": 480
+ },
+ "images/service-seasonal.jpg": {
+  "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px",
+  "avif": "images/opt/service-seasonal-400.avif 400w, images/opt/service-seasonal-720.avif 720w",
+  "webp": "images/opt/service-seasonal-400.webp 400w, images/opt/service-seasonal-720.webp 720w",
+  "fb": "images/opt/service-seasonal-400.jpg 400w, images/opt/service-seasonal-720.jpg 720w",
+  "src": "images/opt/service-seasonal-720.jpg",
+  "w": 720,
+  "h": 480
+ },
+ "images/service-winterizer.jpg": {
+  "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px",
+  "avif": "images/opt/service-winterizer-400.avif 400w, images/opt/service-winterizer-720.avif 720w",
+  "webp": "images/opt/service-winterizer-400.webp 400w, images/opt/service-winterizer-720.webp 720w",
+  "fb": "images/opt/service-winterizer-400.jpg 400w, images/opt/service-winterizer-720.jpg 720w",
+  "src": "images/opt/service-winterizer-720.jpg",
+  "w": 720,
+  "h": 480
+ },
+ "images/gallery-3.jpg": {
+  "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 48vw, 400px",
+  "avif": "images/opt/gallery-3-480.avif 480w, images/opt/gallery-3-800.avif 800w, images/opt/gallery-3-1200.avif 1200w",
+  "webp": "images/opt/gallery-3-480.webp 480w, images/opt/gallery-3-800.webp 800w, images/opt/gallery-3-1200.webp 1200w",
+  "fb": "images/opt/gallery-3-480.jpg 480w, images/opt/gallery-3-800.jpg 800w, images/opt/gallery-3-1200.jpg 1200w",
+  "src": "images/opt/gallery-3-800.jpg",
+  "w": 1200,
+  "h": 900
+ },
+ "images/gallery-4.jpg": {
+  "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 48vw, 400px",
+  "avif": "images/opt/gallery-4-480.avif 480w, images/opt/gallery-4-800.avif 800w, images/opt/gallery-4-1200.avif 1200w",
+  "webp": "images/opt/gallery-4-480.webp 480w, images/opt/gallery-4-800.webp 800w, images/opt/gallery-4-1200.webp 1200w",
+  "fb": "images/opt/gallery-4-480.jpg 480w, images/opt/gallery-4-800.jpg 800w, images/opt/gallery-4-1200.jpg 1200w",
+  "src": "images/opt/gallery-4-800.jpg",
+  "w": 1200,
+  "h": 900
+ },
+ "images/gallery-1.jpg": {
+  "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 48vw, 400px",
+  "avif": "images/opt/gallery-1-480.avif 480w, images/opt/gallery-1-800.avif 800w",
+  "webp": "images/opt/gallery-1-480.webp 480w, images/opt/gallery-1-800.webp 800w",
+  "fb": "images/opt/gallery-1-480.jpg 480w, images/opt/gallery-1-800.jpg 800w",
+  "src": "images/opt/gallery-1-800.jpg",
+  "w": 800,
+  "h": 600
+ },
+ "images/gallery-7.jpg": {
+  "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 48vw, 400px",
+  "avif": "images/opt/gallery-7-480.avif 480w, images/opt/gallery-7-800.avif 800w",
+  "webp": "images/opt/gallery-7-480.webp 480w, images/opt/gallery-7-800.webp 800w",
+  "fb": "images/opt/gallery-7-480.jpg 480w, images/opt/gallery-7-800.jpg 800w",
+  "src": "images/opt/gallery-7-800.jpg",
+  "w": 800,
+  "h": 600
+ },
+ "images/gallery-2.jpg": {
+  "sizes": "(max-width: 600px) 92vw, 300px",
+  "avif": "images/opt/gallery-2-400.avif 400w, images/opt/gallery-2-600.avif 600w",
+  "webp": "images/opt/gallery-2-400.webp 400w, images/opt/gallery-2-600.webp 600w",
+  "fb": "images/opt/gallery-2-400.jpg 400w, images/opt/gallery-2-600.jpg 600w",
+  "src": "images/opt/gallery-2-600.jpg",
+  "w": 600,
+  "h": 800
+ },
+ "images/gallery-5.jpg": {
+  "sizes": "(max-width: 600px) 92vw, 300px",
+  "avif": "images/opt/gallery-5-400.avif 400w, images/opt/gallery-5-600.avif 600w",
+  "webp": "images/opt/gallery-5-400.webp 400w, images/opt/gallery-5-600.webp 600w",
+  "fb": "images/opt/gallery-5-400.jpg 400w, images/opt/gallery-5-600.jpg 600w",
+  "src": "images/opt/gallery-5-600.jpg",
+  "w": 600,
+  "h": 800
+ },
+ "images/gallery-6.jpg": {
+  "sizes": "(max-width: 600px) 92vw, 300px",
+  "avif": "images/opt/gallery-6-400.avif 400w, images/opt/gallery-6-600.avif 600w",
+  "webp": "images/opt/gallery-6-400.webp 400w, images/opt/gallery-6-600.webp 600w",
+  "fb": "images/opt/gallery-6-400.jpg 400w, images/opt/gallery-6-600.jpg 600w",
+  "src": "images/opt/gallery-6-600.jpg",
+  "w": 600,
+  "h": 800
+ }
+}
