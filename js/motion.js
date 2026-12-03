@@ -36,9 +36,12 @@ if (!reduce.matches) {
     const items = [...document.querySelectorAll(selector)];
     if (!items.length) continue;
     const group = items[0].parentElement;
-    if (onScreen(group)) continue;                 // already visible: never yank it away
+    const box = group.getBoundingClientRect();
+    if (onScreen(group) || box.bottom <= 0) continue;   // visible or already scrolled past: leave it be
+    // ~25% visible, but never more than half a screen's worth, so tall groups on phones still trigger.
+    const amount = Math.min(0.25, (window.innerHeight * 0.5) / Math.max(box.height, 1));
     animate(items, { opacity: 0, y: RISE_PX }, { duration: 0 });
-    inView(group, () => { reveal(items); }, { amount: 0.25 }); // fires once
+    inView(group, () => { reveal(items); }, { amount }); // fires once
   }
 
   // "See More Results": the newly shown photos arrive as a list.
@@ -47,3 +50,5 @@ if (!reduce.matches) {
     if (extras.length) reveal(extras);
   });
 }
+
+document.documentElement.dataset.motion = 'ready';
