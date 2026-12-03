@@ -2,10 +2,72 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>DoctorLawn – The Lawn Experts Your Neighbors Trust | Downriver Michigan</title>
+  <meta name="description" content="Lawn fertilization, weed control and lawn restoration from owner Jeff Musial, serving Downriver Michigan. Text or call 313-487-4949." />
+  <link rel="canonical" href="https://doctorlawn.com/" />
+  <meta name="theme-color" content="#0c0c0c" />
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
+
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DoctorLawn" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://doctorlawn.com/" />
+  <meta property="og:title" content="DoctorLawn – The Lawn Experts Your Neighbors Trust" />
+  <meta property="og:description" content="Lawn fertilization, weed control and lawn restoration from owner Jeff Musial, serving Downriver Michigan. Text or call 313-487-4949." />
+  <meta property="og:image" content="https://doctorlawn.com/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="DoctorLawn: The Lawn Expert Your Neighbors Trust. 313-487-4949, beside the DoctorLawn service van." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DoctorLawn – The Lawn Experts Your Neighbors Trust" />
+  <meta name="twitter:description" content="Lawn fertilization, weed control and lawn restoration from owner Jeff Musial, serving Downriver Michigan. Text or call 313-487-4949." />
+  <meta name="twitter:image" content="https://doctorlawn.com/images/og-image.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://doctorlawn.com/#business",
+    "name": "DoctorLawn",
+    "description": "Professional fertilization, weed control, and lawn restoration services throughout Downriver Michigan.",
+    "url": "https://doctorlawn.com/",
+    "logo": "https://doctorlawn.com/images/doctor-mascot.jpg",
+    "image": [
+      "https://doctorlawn.com/images/og-image.jpg",
+      "https://doctorlawn.com/images/jeff-owner.jpg",
+      "https://doctorlawn.com/images/van.jpg"
+    ],
+    "telephone": "+1-313-487-4949",
+    "email": "jeff@doctorlawn.com",
+    "founder": { "@type": "Person", "name": "Jeff Musial" },
+    "address": { "@type": "PostalAddress", "addressRegion": "MI", "addressCountry": "US" },
+    "areaServed": { "@type": "Place", "name": "Downriver, Michigan" },
+    "sameAs": [
+      "https://www.youtube.com/@DoctorLawnfertilizing",
+      "https://www.tiktok.com/@doctorlawnjeff",
+      "https://www.facebook.com/profile.php?id=61556642195997",
+      "https://www.instagram.com/doctorlawnjeff/"
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Lawn care services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lawn Fertilization" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Weed Control" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lawn Restoration" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Seasonal Programs" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fall Winterizer" } }
+      ]
+    }
+  }
+  </script>
 </head>
 <body>
   <!-- Icon sprite: Lucide v1.87.0 (ISC) and Simple Icons v16.39.0 (CC0). Use: <svg class="icon"><use href="#i-NAME"/></svg> -->
@@ -34,11 +96,13 @@
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   </svg>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <nav class="navbar" id="navbar" aria-label="Primary">
       <div class="nav-inner">
         <a href="#home" class="nav-logo">
-          <img src="images/doctor-mascot.jpg" alt="" width="40" height="40" class="logo-mascot">
+          <img src="images/mascot-face-80.jpg" alt="" width="40" height="40" class="logo-mascot">
           <span class="logo-text">Doctor<span class="logo-accent">Lawn</span></span>
         </a>
         <ul class="nav-links" id="nav-menu">
@@ -50,14 +114,14 @@
           <li><a href="#contact" class="nav-cta">Contact Us</a></li>
         </ul>
         <a class="nav-phone" href="tel:+13134874949"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>313-487-4949</span></a>
-        <button class="nav-toggle" aria-label="Menu">
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
           <span></span><span></span><span></span>
         </button>
       </div>
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <!-- ─── HOME ──────────────────────────────────────────── -->
     <section class="hero" id="home">
@@ -66,7 +130,7 @@
           <h1><span class="h1-line">The Lawn Expert</span> <span class="h1-line h1-line--accent">Your Neighbors Trust</span></h1>
           <p class="hero-sub">Professional Fertilization, Weed Control, and Lawn Restoration Services Throughout Downriver Michigan.</p>
           <div class="hero-actions">
-            <a href="sms:+13134874949" class="btn btn-green btn-lg"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg>Text or Call Us: 313-487-4949</a>
+            <a href="sms:+13134874949" class="btn btn-green btn-lg"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg>Text or Call Us: <span class="nowrap">313-487-4949</span></a>
             <a href="#services" class="link-arrow">Our Services <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
           </div>
         </div>
@@ -95,7 +159,7 @@
             <p>“I founded Doctor Lawn because I wanted to give homeowners personalized lawn care solutions that deliver healthy, beautiful lawns. Every property receives professional attention and customized treatment recommendations. This is my business and my reputation on the line with every single job.”</p>
           </blockquote>
           <p class="owner-sig">Jeff Musial</p>
-          <a href="sms:+13134874949" class="btn btn-green"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg>Text Jeff: 313-487-4949</a>
+          <a href="sms:+13134874949" class="btn btn-green"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg>Text Jeff: <span class="nowrap">313-487-4949</span></a>
         </div>
         <figure class="owner-photo">
           <img src="images/jeff-owner.jpg" alt="Jeff Musial, owner of DoctorLawn" width="900" height="1200" loading="lazy">
@@ -158,7 +222,6 @@
               <li>Drought &amp; stress recovery</li>
             </ul>
           </li>
-=====END
 
           <li class="service">
             <img class="service-photo" src="images/service-seasonal.jpg" alt="Lawn care technician applying a seasonal treatment to a lawn" width="900" height="1599" loading="lazy">
@@ -182,7 +245,7 @@
           </li>
         </ul>
         <div class="section-cta">
-          <a href="sms:+13134874949" class="btn btn-green"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg>Text for Info: 313-487-4949</a>
+          <a href="sms:+13134874949" class="btn btn-green"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg>Text for Info: <span class="nowrap">313-487-4949</span></a>
         </div>
       </div>
     </section>
@@ -284,7 +347,6 @@
           </figure>
         </div>
         -->
-=====END
 
         <ul class="channels">
           <li><a href="https://www.youtube.com/@DoctorLawnfertilizing" target="_blank" rel="noopener"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-si-youtube"/></svg>YouTube<span class="visually-hidden"> (opens in a new tab)</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
@@ -391,6 +453,12 @@
       <span>Professional Fertilization &amp; Lawn Restoration — Downriver Michigan</span>
     </div>
   </footer>
+
+  <!-- Phones: the two ways to reach Jeff, always one tap away. -->
+  <div class="call-bar">
+    <a href="sms:+13134874949" class="call-bar-text"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg>Text Jeff</a>
+    <a href="tel:+13134874949" class="call-bar-call"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call 313-487-4949</a>
+  </div>
 
   <script src="js/main.js" defer></script>
 </body>

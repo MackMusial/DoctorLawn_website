@@ -115,6 +115,25 @@ figure, blockquote { margin: 0; }
 }
 .icon--brand { fill: currentColor; stroke: none; }
 
+/* Focus: dark green ring on light bands (5.1:1), brand green on dark ones (8.6:1). */
+:focus-visible { outline: 3px solid var(--focus, var(--green-ink)); outline-offset: 3px; border-radius: 2px; }
+.site-header, .hero, .why, .videos, .contact, .footer, .call-bar, .skip-link { --focus: var(--green); }
+main:focus { outline: none; }
+
+.skip-link {
+  position: fixed;
+  top: var(--s-2);
+  left: var(--s-2);
+  z-index: 300;
+  padding: 0.75rem 1rem;
+  background: var(--green);
+  color: var(--ink);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
 .visually-hidden {
   position: absolute !important;
   width: 1px; height: 1px;
@@ -274,7 +293,14 @@ p { max-width: var(--measure); }
   height: 2px;
   background: var(--on-dark);
   border-radius: 2px;
+  transition: transform var(--dur-state) var(--ease-out), opacity var(--dur-state) var(--ease-out);
 }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Mobile call bar ──────────────────────────────────── */
+.call-bar { display: none; }
 
 /* ── Hero ─────────────────────────────────────────────── */
 .hero {
@@ -601,24 +627,75 @@ p { max-width: var(--measure); }
 
 /* ── Responsive ───────────────────────────────────────── */
 @media (max-width: 1080px) {
-  .nav-toggle { display: inline-flex; }
-  .nav-links {
-    display: none;
+  /* Without JS the links stay visible as a swipeable row under the logo. */
+  .nav-inner { flex-wrap: wrap; }
+  .nav-links { order: 3; width: 100%; overflow-x: auto; padding-bottom: var(--s-2); }
+  .nav-links a { white-space: nowrap; }
+
+  /* With JS they become a disclosure menu. visibility keeps closed links out of the tab order. */
+  .js .nav-toggle { display: inline-flex; }
+  .js .nav-inner { flex-wrap: nowrap; }
+  .js .nav-links {
     position: absolute;
     top: 100%;
     left: calc(-1 * var(--gutter));
     right: calc(-1 * var(--gutter));
+    width: auto;
+    overflow: visible;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     padding: var(--s-2) var(--gutter) var(--s-6);
     background: var(--ink);
     border-bottom: 1px solid var(--rule-dark);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    clip-path: inset(0 0 100% 0);
+    transition: opacity 245ms var(--ease-out), transform 245ms var(--ease-out), clip-path 245ms var(--ease-out), visibility 0s linear 245ms;
   }
-  .nav-links.open { display: flex; }
-  .nav-links a { padding: 0.875rem 0; font-size: var(--text-body); border-bottom: 1px solid var(--rule-dark); }
-  .nav-links a.active { box-shadow: none; color: var(--green); }
-  .nav-links .nav-cta { margin: var(--s-5) 0 0; padding: 0.875rem; text-align: center; border-bottom: 0; }
+  .js .nav-links.open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+    transition-duration: var(--dur-menu), var(--dur-menu), var(--dur-menu), 0s;
+    transition-delay: 0s;
+  }
+  .js .nav-links a { padding: 0.875rem 0; font-size: var(--text-body); border-bottom: 1px solid var(--rule-dark); }
+  .js .nav-links a.active { box-shadow: none; color: var(--green); }
+  .js .nav-links .nav-cta { margin: var(--s-5) 0 0; padding: 0.875rem; text-align: center; border-bottom: 0; }
+}
+
+@media (max-width: 768px) {
+  .nav-phone { display: none; }
+  body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+  .call-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 90;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-2);
+    padding: var(--s-2) var(--gutter) calc(var(--s-2) + env(safe-area-inset-bottom));
+    background: var(--ink);
+    border-top: 1px solid var(--rule-dark);
+  }
+  .call-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-small);
+    font-weight: 700;
+    font-stretch: 106%;
+    white-space: nowrap;
+  }
+  .call-bar .icon { width: 1.15rem; height: 1.15rem; stroke-width: 2; }
+  .call-bar-text { background: var(--green); color: var(--ink); }
+  .call-bar-call { color: var(--on-dark); box-shadow: inset 0 0 0 1px var(--rule-dark); }
 }
 
 @media (max-width: 960px) {
@@ -642,9 +719,6 @@ p { max-width: var(--measure); }
 }
 
 @media (max-width: 600px) {
-  .nav-phone span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .nav-phone { justify-content: center; width: 2.75rem; }
-  .nav-phone .icon { width: 1.35rem; height: 1.35rem; }
   .service-grid { grid-template-columns: 1fr; gap: var(--s-7); }
   .check-list { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; gap: var(--s-6); }
@@ -654,3 +728,5 @@ p { max-width: var(--measure); }
   .channels { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: 1fr; gap: var(--s-6); }
 }
+
+.nowrap { white-space: nowrap; }

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://doctorlawn.com/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image>
+      <image:loc>https://doctorlawn.com/images/jeff-owner.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://doctorlawn.com/images/gallery-3.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://doctorlawn.com/images/gallery-4.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://doctorlawn.com/images/gallery-1.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://doctorlawn.com/images/gallery-2.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://doctorlawn.com/images/gallery-5.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://doctorlawn.com/images/gallery-6.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://doctorlawn.com/images/gallery-7.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://doctorlawn.com/images/doctor-mascot.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://doctorlawn.com/images/van.jpg</image:loc>
+    </image:image>
+  </url>
+</urlset>
