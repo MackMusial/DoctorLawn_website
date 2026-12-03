@@ -1,0 +1,60 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Homeowners in Southeast Michigan (Wayne, Monroe and Oakland counties) whose lawn is thin, weedy, patchy or just not as green as they want. They land on the site from a referral, a social video, the van, or a local search, usually on a phone, and they're deciding whether this one-person business is trustworthy enough to call.
+
+## Product Purpose
+
+A single-page marketing site for DoctorLawn, a one-owner lawn fertilization and restoration business run by Jeff Musial. It succeeds when a homeowner trusts Jeff and calls **313-487-4949**. The phone call is the only conversion. There is no form, booking flow or pricing.
+
+## Positioning
+
+Owner-operated and personal. Jeff, the owner, assesses each lawn himself and builds a custom treatment plan. That's the contrast with the big chain lawn companies, and the testimonials say the same thing ("Completely different experience than the big companies"). "This is my business and my reputation on the line with every single job."
+
+## Operating Context
+
+- First contact is mostly on mobile, so the phone number has to be one tap away at all times.
+- After the call, the next step is a free on-site assessment. Then a seasonal program, then follow-up after each visit (see "How It Works" in index.html).
+- Visitors find the business through four social channels: YouTube @DoctorLawnfertilizing, TikTok @doctorlawnjeff, Instagram @doctorlawnjeff, and Facebook (profile id 61556642195997).
+
+## Capabilities and Constraints
+
+- Services listed on the site: lawn fertilization, weed control, lawn restoration, soil health programs, seasonal programs (4–6 application rounds) and fall winterizer.
+- Live URL: https://doctorlawn.com (apex, no www). Email: jeff@doclawn.com (a different domain on purpose).
+- Stack: plain HTML, CSS and vanilla JS, no build step, deployed by dragging the folder onto Netlify. One small runtime dependency is allowed (Motion from a pinned CDN version). Nothing else.
+- All content must be in the HTML and visible without JavaScript, for crawlers, AI agents and failed scripts.
+- Availability copy is "Call anytime, we'll get back to you." There are no published business hours.
+
+## Brand Commitments
+
+- Name "DoctorLawn", styled with "Lawn" in the accent green. Near-black plus DoctorLawn green #78BE20.
+- Assets: the doctor mascot (images/doctor-mascot.jpg), the "Green Grass Bare Feet" graphic (images/green-grass-bare-feet.png), and the service van photo (images/van.jpg).
+- Section order and anchors stay fixed: #home, #services, #about, #gallery, #videos, #testimonials, #contact.
+- All factual copy, the phone number, the email, the social links and the testimonials are preserved word for word.
+- Voice: plain-spoken, neighborly and confident. It's the owner talking, not a corporation.
+
+## Evidence on Hand
+
+- Six customer testimonials, kept verbatim: Allen Fox, Dan Diaz, Ike Fountain, Michelle R., Tom B., Sarah & Mark W.
+- Owner statement from Jeff Musial (in the About section).
+- Two real lawn photos: images/gallery-1.jpg and images/gallery-2.jpg.
+- Trust claims already on the site: Licensed Applicator; Licensed & Insured; Locally Owned & Operated; Customized Lawn Programs; Safe for Kids & Pets; Satisfaction Guaranteed.
+- **Absent, so never fabricate:** years in business, customer counts, star ratings, certifications beyond the claims above, prices, business hours, before/after photos, and any video links (all six video tiles are placeholders today).
+
+## Product Principles
+
+1. Every decision serves one action: a trusted phone call to Jeff.
+2. Personal beats corporate. Show the real owner, the real van and real lawns, never stock-feeling generic polish.
+3. Only true things. A blank is better than an invented fact.
+4. The page is complete without JavaScript and fast on a phone over cellular.
+
+## Accessibility & Inclusion
+
+WCAG 2.2 AA: contrast, visible focus, a full keyboard path, and prefers-reduced-motion respected (nothing moves under reduce).

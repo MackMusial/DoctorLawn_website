@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: DoctorLawn",
+  "extensions": {
+    "colorMeta": {
+      "doctorlawn-green": { "role": "primary", "displayName": "DoctorLawn Green", "canonical": "#78BE20" },
+      "ink-black": { "role": "neutral", "displayName": "Ink Black", "canonical": "#0c0c0c" },
+      "night-field": { "role": "neutral", "displayName": "Night Field", "canonical": "#141414" },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#ffffff" }
+    },
+    "shadows": [
+      { "name": "card-rest", "value": "0 2px 12px rgba(0,0,0,0.14)", "purpose": "All cards at rest." },
+      { "name": "card-hover", "value": "0 8px 24px rgba(0,0,0,0.14)", "purpose": "Card hover lift." }
+    ],
+    "motion": [
+      { "name": "state", "value": "0.2s ease", "purpose": "Hover color and lift transitions." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "960px" },
+      { "name": "mobile", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid green call button with near-black text.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Call Us: 313-487-4949</a>",
+      "css": ".ds-btn-primary{display:inline-block;background:#78BE20;color:#0c0c0c;border:2px solid #78BE20;padding:.85rem 2.2rem;border-radius:4px;font-weight:700;font-size:.95rem;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;transition:background .2s}.ds-btn-primary:hover{background:#69aa1c;border-color:#69aa1c}.ds-btn-primary:focus-visible{outline:2px solid #fff;outline-offset:2px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Sticky near-black bar with green rule and two-tone wordmark.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-logo\">Doctor<b>Lawn</b></span><a href=\"#\">Services</a><a href=\"#\">About</a></nav>",
+      "css": ".ds-nav{display:flex;gap:1rem;align-items:center;background:#0c0c0c;border-bottom:2px solid #78BE20;padding:.75rem 1.5rem}.ds-logo{color:#fff;font-weight:800;font-size:1.5rem}.ds-logo b{color:#78BE20}.ds-nav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.9rem}.ds-nav a:hover{color:#78BE20}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White card with border, ambient shadow, hover lift.",
+      "html": "<div class=\"ds-card\"><h3>Lawn Fertilization</h3><p>Nutrient-rich treatments designed for Michigan lawns.</p></div>",
+      "css": ".ds-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem 1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.14);transition:transform .2s,box-shadow .2s}.ds-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.14)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Fresh-Cut Stripe",
+    "keyCharacteristics": ["Near-black and one green", "Two-tone headings", "Uppercase heavy headlines", "Solid green buttons, firm corners", "Alternating dark/light bands"],
+    "rules": [{ "name": "The Stripe Rule", "body": "Green is the cut line, not the lawn. It marks the action and the accent word; it never floods a surface.", "section": "colors" }]
+  }
+}
