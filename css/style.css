@@ -124,7 +124,7 @@ button { font: inherit; color: inherit; }
 
 /* Focus: dark green ring on light bands (5.1:1), brand green on dark ones (8.6:1). */
 :focus-visible { outline: 3px solid var(--focus, var(--green-ink)); outline-offset: 3px; border-radius: 2px; }
-.site-header, .hero, .why, .videos, .contact, .footer, .call-bar, .skip-link { --focus: var(--green); }
+.site-header, .hero, .why, .gallery, .videos, .contact, .footer, .call-bar, .skip-link { --focus: var(--green); }
 main:focus { outline: none; }
 
 .skip-link {
@@ -169,7 +169,7 @@ p { max-width: var(--measure); }
 
 /* The trailing accent word: dark green on light bands, brand green on dark ones. */
 .accent { color: var(--accent, var(--green-ink)); }
-.hero, .why, .videos, .contact { --accent: var(--green); }
+.hero, .why, .gallery, .videos, .contact { --accent: var(--green); }
 
 .section-head { display: grid; gap: var(--s-4); margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem); max-width: 44rem; }
 .section-head p { color: var(--text-mid); font-size: var(--text-lead); line-height: 1.5; max-width: 52ch; }
@@ -473,6 +473,9 @@ p { max-width: var(--measure); }
 /* Two scrims cross-fade: an even shade while closed, a deep foot for the text while open. */
 .is-stripes .service::before, .is-stripes .service::after { content: ""; position: absolute; inset: 0; z-index: -1; transition: opacity var(--dur-stripe) var(--ease-out); }
 .is-stripes .service::before { background: linear-gradient(rgba(8, 14, 5, 0.40), rgba(8, 14, 5, 0.78)); }
+@media (min-width: 761px) {      /* upright labels start halfway down, so the photo stays clean above them */
+  .is-stripes .service::before { background: linear-gradient(rgba(8, 14, 5, 0.12), rgba(8, 14, 5, 0.46) 32%, rgba(8, 14, 5, 0.66) 52%, rgba(8, 14, 5, 0.84)); }
+}
 .is-stripes .service::after { background: linear-gradient(rgba(8, 14, 5, 0) 12%, rgba(8, 14, 5, 0.22) 30%, rgba(8, 14, 5, 0.64) 50%, rgba(8, 14, 5, 0.86) 72%, rgba(8, 14, 5, 0.94)); opacity: 0; }
 .is-stripes .service:hover::before { opacity: 0.72; }
 .is-stripes .is-open::before { opacity: 0 !important; }
@@ -554,20 +557,25 @@ p { max-width: var(--measure); }
 
 /* ── Gallery ──────────────────────────────────────────── */
 /* Justified rows: each photo's flex-grow and basis follow its aspect ratio, so a row shares one height. */
+/* These are real customers' lawns, so the room goes dark and the grass is the brightest thing in it. */
+.gallery { background: var(--night); color: var(--on-dark); }
 .gallery .section-head { max-width: none; margin-inline: auto; }
+.gallery .section-head p { color: var(--on-dark-mid); }
 .gallery-grid { display: flex; flex-wrap: wrap; gap: var(--s-6) var(--s-4); }
+.gallery-item.is-wide      { flex: 178 1 24rem; }
 .gallery-item.is-landscape { flex: 133 1 18rem; }
 .gallery-item.is-portrait  { flex: 75 1 10.15rem; }
-.gallery-item img { width: 100%; border-radius: var(--radius-md); background: var(--mist); }
-.gallery-item figcaption { margin-top: var(--s-3); color: var(--text-soft); font-size: var(--text-small); }
-.shot { display: block; width: 100%; border: 0; background: var(--mist); border-radius: var(--radius-md); overflow: hidden; cursor: zoom-in; }
+.gallery-item img { width: 100%; border-radius: var(--radius-sm); background: var(--charcoal); }
+.gallery-item.is-portrait img { aspect-ratio: 3 / 4; object-fit: cover; }
+.gallery-item figcaption { margin-top: var(--s-3); color: var(--on-dark-mid); font-size: var(--text-small); }
+.shot { display: block; width: 100%; border: 0; background: var(--charcoal); border-radius: var(--radius-sm); overflow: hidden; cursor: zoom-in; }
 .shot img { border-radius: 0; transition: scale 900ms var(--ease-out); }
 .shot:hover img { scale: 1.035; }
 
 /* Filmstrip: the section is as tall as the strip is long; its own scroll moves the strip.
    js/gallery.js adds .is-strip only where scroll timelines exist and there is a mouse. */
 .gallery.is-strip { scroll-margin-top: calc(-1 * var(--nav-h)); padding-block: 0; view-timeline: --strip block; }
-.is-strip .gallery-pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: clamp(1.5rem, 4vh, 3rem); padding-top: var(--nav-h); overflow: clip; }
+.is-strip .gallery-pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: clamp(1.25rem, 3.5vh, 2.5rem); padding-top: var(--nav-h); overflow: clip; }
 .is-strip .section-head { margin-bottom: 0; }
 .is-strip .gallery-grid {
   flex-wrap: nowrap;
@@ -580,7 +588,8 @@ p { max-width: var(--measure); }
   animation-range: contain 0% contain 100%;
 }
 @keyframes strip-run { to { transform: translateX(var(--travel, 0)); } }
-.is-strip .gallery-item.is-landscape, .is-strip .gallery-item.is-portrait { --h: clamp(19rem, 56vh, 38rem); flex: none; }
+.is-strip .gallery-item.gallery-item { --h: clamp(19rem, 61vh, 46rem); flex: none; }
+.is-strip .is-wide { width: calc(var(--h) * 16 / 9); }
 .is-strip .is-landscape { width: calc(var(--h) * 4 / 3); }
 .is-strip .is-portrait { width: calc(var(--h) * 3 / 4); }
 .is-strip .shot { height: var(--h); }
@@ -612,6 +621,8 @@ p { max-width: var(--measure); }
 .js .gallery-grid:not(.is-expanded) .is-extra { display: none; }
 .btn-outline { background: transparent; color: var(--text); box-shadow: inset 0 0 0 2px var(--ink); }
 .btn-outline:hover { background: var(--ink); color: var(--paper); }
+.gallery .btn-outline { color: var(--on-dark); box-shadow: inset 0 0 0 2px var(--on-dark-soft); }
+.gallery .btn-outline:hover { background: var(--green); color: var(--ink); box-shadow: none; }
 
 /* ── Videos ───────────────────────────────────────────── */
 .videos { background: var(--night); color: var(--on-dark); }
@@ -824,7 +835,7 @@ p { max-width: var(--measure); }
     .owner-photo img { animation: photo-drift linear both; animation-timeline: view(); }
     @keyframes photo-drift { from { transform: scale(1.12) translateY(-3.5%); } to { transform: scale(1.12) translateY(3.5%); } }
 
-    .why, .videos { position: relative; }
+    .why, .gallery { position: relative; }
     .mown-edge { position: absolute; overflow-x: clip; inset: auto 0 calc(100% - 1px) 0; height: 5rem; display: flex; align-items: flex-end; view-timeline: --edge block; pointer-events: none; }
     .mown-edge span { flex: 1; margin-right: -0.5px; background: var(--night); transform-origin: 50% 100%; animation: level linear both; animation-timeline: --edge; animation-range: cover 8% cover 58%; }
     .contact .mown-edge span { background: #0a0c0b; }
@@ -982,6 +993,13 @@ p { max-width: var(--measure); }
   .hero-sticker { width: min(10.5rem, 60vw - 4.4rem); }  /* stays clear of "Our Services" at 320px */
   .hero-actions .btn { width: 100%; padding-inline: 0.75rem; letter-spacing: 0.03em; }
   .check-list { grid-template-columns: 1fr; }
+  /* Photos run edge to edge: wide ones full width, tall ones in pairs. */
+  .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5) 3px; width: 100%; }
+  .gallery-item.is-wide, .gallery-item.is-landscape { grid-column: 1 / -1; }
+  .gallery-item.is-wide img { aspect-ratio: 3 / 2; object-fit: cover; }
+  .gallery-item img, .shot { border-radius: 0; }
+  .gallery-item figcaption { margin-top: var(--s-2); padding-inline: var(--gutter); }
+  .gallery-item.is-portrait figcaption { padding-inline: var(--gutter) var(--s-2); }
   .quote-rows .quote { grid-template-columns: 1fr; }
   .quote-rows blockquote { order: 0; }
   .channels { grid-template-columns: 1fr; }
@@ -1000,7 +1018,7 @@ p { max-width: var(--measure); }
 
 @media print {
   .lawn, .call-bar, .turf, .mown-edge { display: none; }
-  .hero, .contact, .why, .videos { color: #000; background: none; }
+  .hero, .contact, .why, .gallery, .videos { color: #000; background: none; }
 }
 
 .nowrap { white-space: nowrap; }

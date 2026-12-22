@@ -117,7 +117,7 @@ One loud accent on a neutral ramp, with a dark-green ink for green text on light
 
 ### Neutral
 - **Ink** (#0c0c0c): header, footer, mobile call bar, text on green.
-- **Night** (#141414): dark bands (Why Choose, social links, Contact).
+- **Night** (#141414): dark bands (Why Choose, the gallery and social links as one band, Contact).
 - **Charcoal** (#1d1d1d): hover surface on dark lists, video placeholder background.
 - **Paper** (#ffffff) and **Mist** (#f4f6f0): light bands; mist is tinted toward the brand green.
 - **Text** (#111111), **Text Mid** (#444444), **Text Soft** (#5c5c5c, captions): body text on light surfaces, all ≥ 6.6:1.
@@ -154,7 +154,7 @@ A centered container of 78rem with fluid gutters (1.25–2.5rem). Sections use f
 
 ## Elevation & Depth
 
-Flat. There are no shadows. Depth comes from tonal bands (ink, night, mist, paper) and hairline rules. Photos carry a 12px radius and nothing else.
+Flat. There are no shadows. Depth comes from tonal bands (ink, night, mist, paper) and hairline rules. Photos carry a 12px radius and nothing else; gallery photos use 4px, and run edge to edge on phones.
 
 ### Named Rules
 **The Hairline Rule.** Separate with a 1px rule or a tonal band, never a card and a shadow.
@@ -184,7 +184,7 @@ On phones (≤768px), a fixed bottom bar: green "Text Jeff" (`sms:`) and outline
 - **Check list / trust row:** icon + text on hairline rules.
 - **Services:** five photo stripes, one open at a time (hover, click or keyboard). Under 760px they stack and open independently. Without JS, a plain grid with everything showing.
 - **Steps:** ordered list under a strip of turf. Someone pushes a fertilizer spreader down it as the page scrolls: thin, weedy grass fills in green behind, and each numeral turns green as it passes. Never a mower, because DoctorLawn does not mow. The strip runs down the left under 960px.
-- **Gallery:** a pinned filmstrip on wide screens with a mouse, a justified grid with "See More Results" elsewhere. Every photo opens in the lightbox (arrows, swipe, Esc).
+- **Gallery:** a pinned filmstrip on wide screens with a mouse, a justified grid with "See More Results" elsewhere. Every photo opens in the lightbox (arrows, swipe, Esc). Aerials are 16:9 (`is-wide`), the rest 4:3 or 3:4. Photos are graded as a set: neutral white balance, less haze, no crunchy sharpening, distractions cropped out. Whole-frame edits only: never repaint grass or remove things, because these are proof of real work.
 - **Quotes:** one featured quote at display size, then a ruled ledger: name, then quote. No stars.
 
 ## Motion

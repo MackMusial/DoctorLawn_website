@@ -29,7 +29,7 @@ website/
 
 ### Adding a gallery photo
 
-Copy the commented `<figure>` block in the Gallery section of `index.html`, point it at your photo in `images/`, set its real width/height and alt text, and add `is-extra` if it should sit under "See More Results". A plain `<img>` works; the AVIF/WebP `<picture>` sets are an optional speed-up.
+Copy the commented `<figure>` block in the Gallery section of `index.html`, point it at your photo in `images/`, set its real width/height and alt text, and add `is-extra` if it should sit under "See More Results". Use `is-wide` for a 16:9 photo. A plain `<img>` works; the AVIF/WebP `<picture>` sets are an optional speed-up.
 
 ### Adding a video
 

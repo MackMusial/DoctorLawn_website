@@ -113,7 +113,7 @@ if (!still) {
   });
 
   // ── Mown edges: dark bands arrive as uneven stripes and settle level ──
-  if (CSS.supports('animation-timeline: view()')) $$('.why, .videos, .contact').forEach(band => {
+  if (CSS.supports('animation-timeline: view()')) $$('.why, .gallery, .contact').forEach(band => {
     const edge = document.createElement('div');
     edge.className = 'mown-edge'; edge.setAttribute('aria-hidden', 'true');
     [3, 1.4, 4.2, 2.2, 4.8, 1, 3.6, 2, 4.4, 1.6, 3.2, 1.2].forEach(h => { const s = document.createElement('span'); s.style.height = `${h}rem`; edge.append(s); });

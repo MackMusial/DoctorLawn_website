@@ -1,6 +1,6 @@
 # Image credits
 
-Jeff, the van, the mascot and every photo in the gallery are DoctorLawn's own.
+Jeff, the van, the mascot and every photo in the gallery are DoctorLawn's own. The originals are `images/gallery-*.jpg`; the page shows cropped, color-corrected copies (`images/opt/lawn-*`).
 
 ## Service photos
 
