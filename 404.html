@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Page Not Found | DoctorLawn</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0c0c0c" />
+  <!-- Netlify shows this page at any address, so every path here starts with a slash. -->
+  <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    .lost { --focus: var(--green); position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; overflow: hidden; background: var(--ink); color: var(--on-dark); }
+    .lost header { padding-block: var(--s-5); }
+    .lost header a { display: inline-flex; align-items: center; gap: var(--s-3); }
+    .lost main { padding-block: clamp(2.5rem, 10vh, 7rem) 45vh; }
+    .lost h1 { text-transform: uppercase; }
+    .lost h1 span { display: block; color: var(--green); }
+    .lost main p { margin-block: var(--s-5); color: rgba(255, 255, 255, 0.86); font-size: var(--text-lead); }
+    .lost .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); }
+    .lost .ground { position: absolute; inset: auto 0 0; z-index: -1; width: 100%; height: 42vh; object-fit: cover; object-position: 50% 100%; -webkit-mask: linear-gradient(transparent, #000 30%); mask: linear-gradient(transparent, #000 30%); }
+  </style>
+</head>
+<body class="lost">
+  <header class="container">
+    <a href="/">
+      <img src="/images/opt/mascot-face-80-80.jpg" alt="" width="80" height="80" class="logo-mascot">
+      <span class="logo-text">Doctor<span class="logo-accent">Lawn</span></span>
+    </a>
+  </header>
+  <main class="container">
+    <h1>Nothing's <span>growing here</span></h1>
+    <p>We couldn't find that page. It may have moved, or the link may have a typo.</p>
+    <div class="actions">
+      <a href="/" class="btn btn-green btn-lg">Go to the homepage</a>
+      <a href="sms:+13134874949" class="link-arrow">Text Jeff: 313-487-4949</a>
+    </div>
+  </main>
+  <picture><source type="image/avif" srcset="/images/opt/lawn-poster-dawn-900.avif 900w, /images/opt/lawn-poster-dawn-1800.avif 1800w" sizes="100vw"><img src="/images/opt/lawn-poster-dawn-1800.jpg" srcset="/images/opt/lawn-poster-dawn-900.jpg 900w, /images/opt/lawn-poster-dawn-1800.jpg 1800w" sizes="100vw" alt="" width="1800" height="700" class="ground"></picture>
+</body>
+</html>

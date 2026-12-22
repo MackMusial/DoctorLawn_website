@@ -9,6 +9,8 @@ Single-page scrolling site with anchor navigation.
 ```
 website/
 ├── index.html          # Single-page site — all sections
+├── 404.html            # Shown for any address that does not exist
+├── _redirects, _headers  # Netlify: one address, notes kept private, basic security headers
 ├── css/
 │   └── style.css       # All styles — responsive, black/green brand palette
 ├── js/

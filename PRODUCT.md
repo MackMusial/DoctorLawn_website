@@ -45,7 +45,10 @@ Owner-operated and personal. Jeff, the owner, assesses each lawn himself and bui
 - Six customer testimonials, kept verbatim: Allen Fox, Dan Diaz, Ike Fountain, Michelle R., Tom B., Sarah & Mark W.
 - Owner statement from Jeff Musial (in the About section).
 - Real lawn photos: images/gallery-1.jpg through gallery-7.jpg, plus one CC0 stock photo per service (images/service-*.jpg, sources in images/CREDITS.md).
-- Trust claims already on the site: Licensed Applicator; Licensed & Insured; Locally Owned & Operated; Customized Lawn Programs; Safe for Kids & Pets; Satisfaction Guaranteed.
+- Trust claims already on the site: Licensed Applicator; Licensed & Insured; Locally Owned & Operated; Customized Lawn Programs; Kids & Pets in Mind; We Check In After Every Visit.
+- **Never claim the treatments are safe.** Michigan R 285.637.13 bars commercial pesticide applicators from "claims of absolute safety" and from unsubstantiated or comparative safety statements ("all natural ingredients", "among the least toxic"). "Safe for Kids & Pets" was removed for this in December 2026.
+- **No "Satisfaction Guaranteed"** unless Jeff refunds the full price on request (FTC guide, 16 CFR 239.3).
+- **No terms, privacy policy or cookie banner, on purpose:** the site has no forms, accounts, sales, cookies or analytics. Adding any of those, an embedded map or video, or a business texting service means adding a privacy policy at the same time.
 - **Absent, so never fabricate:** years in business, customer counts, star ratings, certifications beyond the claims above, prices, business hours, labeled before/after pairs, and any video links (the Videos section is hidden until real videos exist).
 
 ## Product Principles

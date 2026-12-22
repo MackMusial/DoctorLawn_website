@@ -1,0 +1,9 @@
+# Netlify redirects, read top to bottom. "!" applies the rule even though the file exists.
+
+# One address for the site, so search engines don't see two copies.
+https://drlawn.netlify.app/*  https://doctorlawn.com/:splat  301!
+
+# Working notes for whoever edits the site, not pages for visitors.
+/README.md   /404.html  404!
+/DESIGN.md   /404.html  404!
+/PRODUCT.md  /404.html  404!
