@@ -183,7 +183,7 @@ On phones (≤768px), a fixed bottom bar: green "Text Jeff" (`sms:`) and outline
 ### Lists
 - **Check list / trust row:** icon + text on hairline rules.
 - **Services:** five photo stripes, one open at a time (hover, click or keyboard). Under 760px they stack and open independently. Without JS, a plain grid with everything showing.
-- **Steps:** ordered list under a strip of turf. A mower drives it as the page scrolls and each numeral turns green as it passes. The strip runs down the left under 960px.
+- **Steps:** ordered list under a strip of turf. Someone pushes a fertilizer spreader down it as the page scrolls: thin, weedy grass fills in green behind, and each numeral turns green as it passes. Never a mower, because DoctorLawn does not mow. The strip runs down the left under 960px.
 - **Gallery:** a pinned filmstrip on wide screens with a mouse, a justified grid with "See More Results" elsewhere. Every photo opens in the lightbox (arrows, swipe, Esc).
 - **Quotes:** one featured quote at display size, then a ruled ledger: name, then quote. No stars.
 
@@ -194,7 +194,7 @@ One idea: things are mown. No library; it uses CSS, view transitions, scroll tim
 - **Focal:** the hero. The white line rises, the green line is cut in left to right (CSS, from first paint), and the lawn below goes from straw to striped green in the same direction (`js/lawn.js`, about 3 s). The pointer parts the grass; a tap sends a ring of wind through it. The same lawn returns at dusk behind Contact.
 - **Page wipe:** links that jump more than a screen mow the next section into view in alternating columns (`js/mow.js`, 950 ms). Shorter jumps just scroll.
 - **Reveals:** each kind of content has its own. Photos are mown in, rules are cut left to right, icons are drawn by their stroke, the featured quote rises by line, the phone number rolls like a counter. Headings stay still.
-- **Scroll-linked:** the mower, the filmstrip, Jeff's statement inking in (unread words are #757575, still 4.6:1), and dark bands arriving as uneven stripes that settle level.
+- **Scroll-linked:** the spreader, the filmstrip, Jeff's statement inking in (unread words are #757575, still 4.6:1), and dark bands arriving as uneven stripes that settle level.
 - **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)`. Exits about 30% faster than entrances.
 - **Budget:** the lawn draws only while on screen and in a visible tab. If the first second is slow it drops blades and resolution, up to three times.
 - **Fallbacks:** no WebGL or Save-Data shows a still of the lawn; no scroll timelines keeps the gallery grid; no JS shows everything.

@@ -3,7 +3,7 @@
 // visitor prefers reduced motion, the page is complete and nothing stays hidden.
 import { mowFrames } from './mow.js';
 import { createGallery } from './gallery.js';
-import { createMower } from './mower.js';
+import { createSpreader } from './spreader.js';
 
 const root = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,7 +19,7 @@ else requestAnimationFrame(() => setTimeout(() => {
 
 createGallery({ still });
 const stepsWrap = document.querySelector('.steps-wrap');
-if (stepsWrap) createMower({ wrap: stepsWrap, steps: $$('.steps > li', stepsWrap), still });
+if (stepsWrap) createSpreader({ wrap: stepsWrap, steps: $$('.steps > li', stepsWrap), still });
 
 if (!still) {
   root.classList.add('motion');

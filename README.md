@@ -15,7 +15,7 @@ website/
 │   ├── main.js         # Menu, scroll-spy, header state, service stripes, gallery toggle
 │   ├── motion.js       # Entrances, page wipe, phone number; loads the files below
 │   ├── lawn.js         # The living lawn (WebGL2)
-│   ├── mower.js        # The mower in How It Works
+│   ├── spreader.js     # The fertilizer spreader in How It Works
 │   ├── gallery.js      # Filmstrip and lightbox
 │   └── mow.js          # The mowing-stripe shape used by wipes and photo reveals
 ├── fonts/              # Archivo variable woff2 (self-hosted) + OFL license

@@ -512,8 +512,8 @@ p { max-width: var(--measure); }
   gap: var(--s-6);
   counter-reset: step;
 }
-/* With JS, js/mower.js lays a strip of turf across the page and drives a mower along it. */
-.turf { position: relative; height: 6rem; margin-bottom: var(--s-6); }
+/* With JS, js/spreader.js lays a strip of turf across the page and pushes a spreader along it. */
+.turf { position: relative; height: 6rem; margin-bottom: var(--s-6); background: #75683a; }
 .turf canvas { position: absolute; left: -26px; top: -26px; width: calc(100% + 52px); height: calc(100% + 52px); }
 .steps-section { overflow-x: clip; }
 .steps-wrap { position: relative; }
