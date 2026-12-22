@@ -28,14 +28,14 @@ Owner-operated and personal. Jeff, the owner, assesses each lawn himself and bui
 
 - Services listed on the site: lawn fertilization, weed control, lawn restoration, seasonal programs (4–8 application rounds, with grub control) and fall winterizer. Soil Health Programs was removed by the owner.
 - Live URL: https://doctorlawn.com (apex, no www). It's served by Netlify, which auto-deploys GitHub `main`. Email: jeff@doctorlawn.com.
-- Stack: plain HTML, CSS and vanilla JS, no build step, deployed by dragging the folder onto Netlify. One small runtime dependency is allowed (Motion from a pinned CDN version). Nothing else.
+- Stack: plain HTML, CSS and vanilla JS, no build step, deployed by dragging the folder onto Netlify. No runtime dependencies; the motion is all native browser APIs.
 - All content must be in the HTML and visible without JavaScript, for crawlers, AI agents and failed scripts.
 - Service area copy is "Downriver Michigan" / "Downriver Areas". Availability copy is "Text anytime, we'll get back to you." There are no published business hours.
 
 ## Brand Commitments
 
 - Name "DoctorLawn", styled with "Lawn" in the accent green. Near-black plus DoctorLawn green #78BE20.
-- Assets: the doctor mascot (images/doctor-mascot.jpg), the "Green Grass Bare Feet" graphic (images/green-grass-bare-feet.png), Jeff's owner photo (images/jeff-owner.jpg) and the service van photo (images/van.jpg, used in the OG image).
+- Assets: the doctor mascot (images/doctor-mascot.jpg), the "Green Grass Bare Feet" logo (images/green-grass-bare-feet-logo.svg, redrawn December 2026; the original is images/green-grass-bare-feet.png), Jeff's owner photo (images/jeff-owner.jpg) and the service van photo (images/van.jpg, used in the OG image).
 - Section order and anchors stay fixed: #home, #services, #about, #gallery, #videos, #testimonials, #contact.
 - All factual copy, the phone number, the email, the social links and the testimonials are preserved word for word.
 - Voice: plain-spoken, neighborly and confident. It's the owner talking, not a corporation.
@@ -44,7 +44,7 @@ Owner-operated and personal. Jeff, the owner, assesses each lawn himself and bui
 
 - Six customer testimonials, kept verbatim: Allen Fox, Dan Diaz, Ike Fountain, Michelle R., Tom B., Sarah & Mark W.
 - Owner statement from Jeff Musial (in the About section).
-- Real lawn photos: images/gallery-1.jpg through gallery-7.jpg, plus one photo per service (images/service-*.jpg).
+- Real lawn photos: images/gallery-1.jpg through gallery-7.jpg, plus one CC0 stock photo per service (images/service-*.jpg, sources in images/CREDITS.md).
 - Trust claims already on the site: Licensed Applicator; Licensed & Insured; Locally Owned & Operated; Customized Lawn Programs; Safe for Kids & Pets; Satisfaction Guaranteed.
 - **Absent, so never fabricate:** years in business, customer counts, star ratings, certifications beyond the claims above, prices, business hours, labeled before/after pairs, and any video links (the Videos section is hidden until real videos exist).
 

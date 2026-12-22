@@ -12,10 +12,14 @@ website/
 ├── css/
 │   └── style.css       # All styles — responsive, black/green brand palette
 ├── js/
-│   ├── main.js         # Menu, scroll-spy, header state, gallery toggle (no dependencies)
-│   └── motion.js       # List reveals with Motion 14.14.0 (ES module from jsDelivr)
+│   ├── main.js         # Menu, scroll-spy, header state, service stripes, gallery toggle
+│   ├── motion.js       # Entrances, page wipe, phone number; loads the files below
+│   ├── lawn.js         # The living lawn (WebGL2)
+│   ├── mower.js        # The mower in How It Works
+│   ├── gallery.js      # Filmstrip and lightbox
+│   └── mow.js          # The mowing-stripe shape used by wipes and photo reveals
 ├── fonts/              # Archivo variable woff2 (self-hosted) + OFL license
-├── images/             # Original photos and brand assets
+├── images/             # Original photos and brand assets (sources in images/CREDITS.md)
 │   └── opt/            # Generated AVIF/WebP/JPEG sizes used by the page
 ├── robots.txt, sitemap.xml, llms.txt   # Search and AI discoverability
 ├── favicon.svg, favicon.ico, apple-touch-icon.png
@@ -37,15 +41,15 @@ Uncomment the `video-grid` block in the `#videos` section and replace `VIDEO_ID`
 |--------|---------|
 | `#home` | Hero — tagline, phone CTA, brand graphic |
 | `#about` | Owner bio (Jeff Musial) + owner photo, Why Choose section |
-| `#services` | Five services with photos, one text/call button |
-| `#gallery` | Real lawn photos with a "See More Results" toggle |
+| `#services` | Five services as expanding photo stripes, one text/call button |
+| `#gallery` | Real lawn photos: filmstrip on desktop, "See More Results" grid on phones, lightbox |
 | `#videos` | Social channel links (video embed template ready) |
 | `#testimonials` | Six customer reviews |
 | `#contact` | Phone, email, service area |
 
 ## Running Locally
 
-No build step required. Open `index.html` directly in a browser, or serve with any static file server:
+No build step required. Use any static file server (opening `index.html` directly works too, but browsers block the animations that way):
 
 ```bash
 npx serve .
@@ -109,7 +113,7 @@ Popular providers (~$3–$10/month): **Bluehost**, **SiteGround**, **HostGator**
 - Single-page with smooth scroll anchor navigation
 - Responsive layout with mobile hamburger nav
 - CSS custom properties for the brand color palette
-- Inline SVG icons (Lucide + Simple Icons), self-hosted Archivo font, Motion for list reveals
+- Inline SVG icons (Lucide + Simple Icons), self-hosted Archivo font, no JavaScript libraries
 
 ## Contact
 

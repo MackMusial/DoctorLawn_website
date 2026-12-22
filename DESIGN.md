@@ -4,6 +4,7 @@ description: Owner-operated lawn fertilization and restoration, Downriver Michig
 colors:
   doctorlawn-green: "#78BE20"
   green-press: "#69aa1c"
+  green-lit: "#93d63c"
   green-ink: "#4d7a15"
   ink: "#0c0c0c"
   night: "#141414"
@@ -17,7 +18,7 @@ colors:
 typography:
   display:
     fontFamily: "Archivo, Archivo Fallback, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 1.6rem + 4vw, 4.75rem)"
+    fontSize: "clamp(1.625rem, 6vw, 5.5rem)"
     fontWeight: 800
     lineHeight: 0.98
     letterSpacing: "-0.02em"
@@ -92,7 +93,7 @@ components:
 
 **Creative North Star: "The Fresh-Cut Stripe"**
 
-A dark, confident field cut by one clean green line. The page alternates near-black bands with paper and a faintly green-tinted mist. Green appears only where it marks something: the action, the accent word of a heading, a tick, a focus ring. Everything else is structure: heavy expanded headlines, ruled lists instead of cards, generous section rhythm. The real assets (Jeff's photo, the mascot, real lawn photos, the Green Grass Bare Feet graphic) carry the personality; the system stays sturdy and plain around them.
+The lawn is alive, and you watch it get treated. A dark, confident field cut by one clean green line. The page alternates near-black bands with paper and a faintly green-tinted mist. Green appears only where it marks something: the action, the accent word of a heading, a tick, a focus ring. Everything else is structure: heavy expanded headlines, ruled lists instead of cards, generous section rhythm. The real assets (Jeff's photo, the mascot, real lawn photos, the Green Grass Bare Feet graphic) carry the personality; the system stays sturdy and plain around them.
 
 The page is built for one action, a text or call to 313-487-4949. That action is always one tap away: in the hero, after Services and About, in Contact, and on phones in a bottom bar.
 
@@ -101,7 +102,8 @@ The page is built for one action, a text or call to 313-487-4949. That action is
 - Archivo variable: heavy and expanded for display, normal width for reading.
 - Ruled lists and hairlines instead of cards and shadows.
 - Section treatments vary (split, dark band, ruled grid, steps on a line, justified photos, featured quote, display phone number).
-- One authored motion moment; everything else is quiet.
+- One motion idea, mowing, carried from the hero to page changes.
+- A real-time lawn opens and closes the page.
 
 ## Colors
 
@@ -109,7 +111,8 @@ One loud accent on a neutral ramp, with a dark-green ink for green text on light
 
 ### Primary
 - **DoctorLawn Green** (#78BE20): button fills (always with ink text), accent words and icons on dark bands, focus rings on dark. 8.6:1 on ink. Never text on light surfaces (2.3:1).
-- **Green Press** (#69aa1c): hover/press state of green fills.
+- **Green Lit** (#93d63c): the lighter mowing stripe that crosses a green fill on hover.
+- **Green Press** (#69aa1c): pressed state of green fills.
 - **Green Ink** (#4d7a15): green *text* and icons on light surfaces, and focus rings there. 5.1:1 on paper, 4.7:1 on mist.
 
 ### Neutral
@@ -133,7 +136,7 @@ One loud accent on a neutral ramp, with a dark-green ink for green text on light
 **Character:** A sturdy grotesque that reads like truck-side lettering when set heavy and wide, and stays plain and readable at normal width.
 
 ### Hierarchy
-- **Display** (800, wdth 106–112, clamp(2.5rem → 4.75rem), 0.98, uppercase): the hero h1 only.
+- **Display** (800, wdth 106, clamp(1.625rem → 5.5rem), 0.96, uppercase): the hero h1 only. Two lines from 601px up; on phones it is 8.5vw so "The Lawn Expert" fills the line.
 - **Headline** (800, wdth 108, clamp(2rem → 3.25rem), 1.04, sentence case): section h2s. The trailing word takes the accent color.
 - **Title** (700, wdth 104, 1.375rem, 1.2): service names, steps, featured labels.
 - **Lead** (400, clamp(1.125rem → 1.3125rem), 1.5): hero sub-copy, section intros, owner quote.
@@ -147,7 +150,7 @@ One loud accent on a neutral ramp, with a dark-green ink for green text on light
 
 ## Layout
 
-A centered container of 72rem with fluid gutters (1.25–2.5rem). Sections use fluid vertical padding (4.5–8rem). Spacing follows a 4px-based scale (`--s-1` … `--s-9`). Section heads are left-aligned (title, then a ≤52ch intro). Grids collapse at content-driven breakpoints: 1080px (nav becomes a menu), 960px (3→2 columns), 900px (splits stack), 768px (call bar appears), 600px (single column). The hero sits under a transparent sticky header that turns solid on scroll. Gallery rows are justified: each photo's flex-grow follows its aspect ratio, so mixed landscape/portrait rows share one height.
+A centered container of 78rem with fluid gutters (1.25–2.5rem). Sections use fluid vertical padding (4.5–8rem). Spacing follows a 4px-based scale (`--s-1` … `--s-9`). Section heads are left-aligned (title, then a ≤52ch intro). Grids collapse at content-driven breakpoints: 1080px (nav becomes a menu), 960px (3→2 columns), 900px (splits stack), 768px (call bar appears), 600px (single column). The hero sits under a transparent sticky header that turns solid on scroll. Gallery rows are justified: each photo's flex-grow follows its aspect ratio, so mixed landscape/portrait rows share one height.
 
 ## Elevation & Depth
 
@@ -167,11 +170,11 @@ Sturdy and direct: buttons should feel like tools.
 - **Shape:** 4px corners, min-height 3rem (3.5rem for the hero).
 - **Primary:** green fill, ink label, uppercase label type, leading icon (message for texting, phone for calling).
 - **Outline:** transparent with a 2px inset ink ring; fills ink on hover. Used for "See More Results".
-- **States:** hover steps the fill to Green Press (200 ms), press scales to 0.98 (120 ms), focus shows a 3px ring offset 3px (green ink on light, brand green on dark).
+- **States:** hover mows a lighter stripe across the fill (450 ms), press scales to 0.98 (120 ms), focus shows a 3px ring offset 3px (green ink on light, brand green on dark).
 - **Text link with arrow:** underlined at 0.35em offset; the arrow nudges 3px on hover.
 
 ### Navigation
-- **Desktop:** logo (mascot face + two-tone wordmark), links, green "Contact Us" button, green phone number. Active section underlined in green via scroll-spy (`aria-current`).
+- **Desktop:** logo (mascot face + two-tone wordmark), links, green "Contact Us" button, green phone number. One green underline glides between links to mark the active section (scroll-spy, `aria-current`). The header's bottom rule is cut green as a reading-progress line.
 - **≤1080px:** a disclosure menu (aria-expanded, Esc/outside click close, focus moves in and back). Opens 350 ms, closes 245 ms. Without JS, links show as a swipeable row.
 
 ### Mobile call bar
@@ -179,16 +182,23 @@ On phones (≤768px), a fixed bottom bar: green "Text Jeff" (`sms:`) and outline
 
 ### Lists
 - **Check list / trust row:** icon + text on hairline rules.
-- **Services:** photo (3:2), title, description, ticked list; one CTA after the grid.
-- **Steps:** ordered list; ink numerals with green digits on a connecting line (horizontal desktop, vertical phone).
-- **Quotes:** one featured quote at display size, then a 3-column typographic grid; attribution with a green dash. No stars.
+- **Services:** five photo stripes, one open at a time (hover, click or keyboard). Under 760px they stack and open independently. Without JS, a plain grid with everything showing.
+- **Steps:** ordered list under a strip of turf. A mower drives it as the page scrolls and each numeral turns green as it passes. The strip runs down the left under 960px.
+- **Gallery:** a pinned filmstrip on wide screens with a mouse, a justified grid with "See More Results" elsewhere. Every photo opens in the lightbox (arrows, swipe, Esc).
+- **Quotes:** one featured quote at display size, then a ruled ledger: name, then quote. No stars.
 
 ## Motion
 
-- **Focal:** "the fresh-cut stripe". The white headline line rises from behind its mask (600 ms), then the green line is cut in left to right with clip-path (700 ms). CSS only, so it starts with first paint.
-- **Reveals:** list groups only, 16px rise + fade, 500 ms, once, 60 ms stagger capped at 360 ms (Motion 14.14.0, `js/motion.js`). Nothing is hidden unless the script runs.
-- **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)` everywhere. Exits about 30% faster than entrances.
-- **Reduced motion:** nothing moves, and state changes become 150 ms crossfades.
+One idea: things are mown. No library; it uses CSS, view transitions, scroll timelines, the Web Animations API and one WebGL2 canvas.
+
+- **Focal:** the hero. The white line rises, the green line is cut in left to right (CSS, from first paint), and the lawn below goes from straw to striped green in the same direction (`js/lawn.js`, about 3 s). The pointer parts the grass; a tap sends a ring of wind through it. The same lawn returns at dusk behind Contact.
+- **Page wipe:** links that jump more than a screen mow the next section into view in alternating columns (`js/mow.js`, 950 ms). Shorter jumps just scroll.
+- **Reveals:** each kind of content has its own. Photos are mown in, rules are cut left to right, icons are drawn by their stroke, the featured quote rises by line, the phone number rolls like a counter. Headings stay still.
+- **Scroll-linked:** the mower, the filmstrip, Jeff's statement inking in (unread words are #757575, still 4.6:1), and dark bands arriving as uneven stripes that settle level.
+- **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)`. Exits about 30% faster than entrances.
+- **Budget:** the lawn draws only while on screen and in a visible tab. If the first second is slow it drops blades and resolution, up to three times.
+- **Fallbacks:** no WebGL or Save-Data shows a still of the lawn; no scroll timelines keeps the gallery grid; no JS shows everything.
+- **Reduced motion:** the lawn is a still, already mown. Nothing moves, and state changes become 150 ms crossfades.
 
 ## Do's and Don'ts
 
@@ -202,5 +212,6 @@ On phones (≤768px), a fixed bottom bar: green "Text Jeff" (`sms:`) and outline
 ### Don't:
 - **Don't** set #78BE20 text on white or mist (2.3:1).
 - **Don't** add cards with shadows, hover lifts, eyebrow labels above headings, or Unicode glyph icons.
-- **Don't** add a second font family or animate a second "hero moment".
+- **Don't** add a second font family for text. Sansita Swashed exists only inside the Green Grass Bare Feet logo artwork.
+- **Don't** add motion that isn't mowing, grass or wind. If it can't be explained that way, leave it still.
 - **Don't** show placeholders for photos or videos that don't exist.
