@@ -1,13 +1,4 @@
 {
- "images/green-grass-bare-feet-trim.png": {
-  "sizes": "(max-width: 900px) 14rem, 20rem",
-  "avif": "images/opt/green-grass-bare-feet-trim-396.avif 396w",
-  "webp": "images/opt/green-grass-bare-feet-trim-396.webp 396w",
-  "fb": "images/opt/green-grass-bare-feet-trim-396.png 396w",
-  "src": "images/opt/green-grass-bare-feet-trim-396.png",
-  "w": 396,
-  "h": 174
- },
  "images/mascot-face-80.jpg": {
   "sizes": "40px",
   "avif": "images/opt/mascot-face-80-80.avif 80w",
@@ -34,51 +25,6 @@
   "src": "images/opt/jeff-owner-900.jpg",
   "w": 900,
   "h": 1125
- },
- "images/service-fertilization.jpg": {
-  "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px",
-  "avif": "images/opt/service-fertilization-400.avif 400w, images/opt/service-fertilization-720.avif 720w",
-  "webp": "images/opt/service-fertilization-400.webp 400w, images/opt/service-fertilization-720.webp 720w",
-  "fb": "images/opt/service-fertilization-400.jpg 400w, images/opt/service-fertilization-720.jpg 720w",
-  "src": "images/opt/service-fertilization-720.jpg",
-  "w": 720,
-  "h": 480
- },
- "images/service-weed-control.jpg": {
-  "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px",
-  "avif": "images/opt/service-weed-control-400.avif 400w, images/opt/service-weed-control-720.avif 720w",
-  "webp": "images/opt/service-weed-control-400.webp 400w, images/opt/service-weed-control-720.webp 720w",
-  "fb": "images/opt/service-weed-control-400.jpg 400w, images/opt/service-weed-control-720.jpg 720w",
-  "src": "images/opt/service-weed-control-720.jpg",
-  "w": 720,
-  "h": 480
- },
- "images/service-restoration.jpg": {
-  "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px",
-  "avif": "images/opt/service-restoration-400.avif 400w, images/opt/service-restoration-720.avif 720w",
-  "webp": "images/opt/service-restoration-400.webp 400w, images/opt/service-restoration-720.webp 720w",
-  "fb": "images/opt/service-restoration-400.jpg 400w, images/opt/service-restoration-720.jpg 720w",
-  "src": "images/opt/service-restoration-720.jpg",
-  "w": 720,
-  "h": 480
- },
- "images/service-seasonal.jpg": {
-  "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px",
-  "avif": "images/opt/service-seasonal-400.avif 400w, images/opt/service-seasonal-720.avif 720w",
-  "webp": "images/opt/service-seasonal-400.webp 400w, images/opt/service-seasonal-720.webp 720w",
-  "fb": "images/opt/service-seasonal-400.jpg 400w, images/opt/service-seasonal-720.jpg 720w",
-  "src": "images/opt/service-seasonal-720.jpg",
-  "w": 720,
-  "h": 480
- },
- "images/service-winterizer.jpg": {
-  "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px",
-  "avif": "images/opt/service-winterizer-400.avif 400w, images/opt/service-winterizer-720.avif 720w",
-  "webp": "images/opt/service-winterizer-400.webp 400w, images/opt/service-winterizer-720.webp 720w",
-  "fb": "images/opt/service-winterizer-400.jpg 400w, images/opt/service-winterizer-720.jpg 720w",
-  "src": "images/opt/service-winterizer-720.jpg",
-  "w": 720,
-  "h": 480
  },
  "images/gallery-3.jpg": {
   "sizes": "(max-width: 600px) 92vw, (max-width: 960px) 48vw, 400px",
@@ -142,5 +88,50 @@
   "src": "images/opt/gallery-6-600.jpg",
   "w": 600,
   "h": 800
+ },
+ "images/service-fertilization.jpg": {
+  "sizes": "(max-width: 760px) 94vw, 720px",
+  "avif": "images/opt/service-fertilization-640.avif 640w, images/opt/service-fertilization-1260.avif 1260w",
+  "webp": "images/opt/service-fertilization-640.webp 640w, images/opt/service-fertilization-1260.webp 1260w",
+  "fb": "images/opt/service-fertilization-640.jpg 640w, images/opt/service-fertilization-1260.jpg 1260w",
+  "src": "images/opt/service-fertilization-1260.jpg",
+  "w": 1260,
+  "h": 1050
+ },
+ "images/service-weed-control.jpg": {
+  "sizes": "(max-width: 760px) 94vw, 720px",
+  "avif": "images/opt/service-weed-control-640.avif 640w, images/opt/service-weed-control-1260.avif 1260w",
+  "webp": "images/opt/service-weed-control-640.webp 640w, images/opt/service-weed-control-1260.webp 1260w",
+  "fb": "images/opt/service-weed-control-640.jpg 640w, images/opt/service-weed-control-1260.jpg 1260w",
+  "src": "images/opt/service-weed-control-1260.jpg",
+  "w": 1260,
+  "h": 1050
+ },
+ "images/service-restoration.jpg": {
+  "sizes": "(max-width: 760px) 94vw, 720px",
+  "avif": "images/opt/service-restoration-640.avif 640w, images/opt/service-restoration-1260.avif 1260w",
+  "webp": "images/opt/service-restoration-640.webp 640w, images/opt/service-restoration-1260.webp 1260w",
+  "fb": "images/opt/service-restoration-640.jpg 640w, images/opt/service-restoration-1260.jpg 1260w",
+  "src": "images/opt/service-restoration-1260.jpg",
+  "w": 1260,
+  "h": 1050
+ },
+ "images/service-seasonal.jpg": {
+  "sizes": "(max-width: 760px) 94vw, 720px",
+  "avif": "images/opt/service-seasonal-640.avif 640w, images/opt/service-seasonal-1260.avif 1260w",
+  "webp": "images/opt/service-seasonal-640.webp 640w, images/opt/service-seasonal-1260.webp 1260w",
+  "fb": "images/opt/service-seasonal-640.jpg 640w, images/opt/service-seasonal-1260.jpg 1260w",
+  "src": "images/opt/service-seasonal-1260.jpg",
+  "w": 1260,
+  "h": 1050
+ },
+ "images/service-winterizer.jpg": {
+  "sizes": "(max-width: 760px) 94vw, 720px",
+  "avif": "images/opt/service-winterizer-640.avif 640w, images/opt/service-winterizer-1260.avif 1260w",
+  "webp": "images/opt/service-winterizer-640.webp 640w, images/opt/service-winterizer-1260.webp 1260w",
+  "fb": "images/opt/service-winterizer-640.jpg 640w, images/opt/service-winterizer-1260.jpg 1260w",
+  "src": "images/opt/service-winterizer-1260.jpg",
+  "w": 1260,
+  "h": 1050
  }
 }

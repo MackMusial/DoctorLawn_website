@@ -33,14 +33,15 @@
   --text-lead:    clamp(1.125rem, 1.02rem + 0.45vw, 1.3125rem);
   --text-title:   1.375rem;                                    /* 22px */
   --text-headline: clamp(2rem, 1.45rem + 2.4vw, 3.25rem);
-  --text-display: clamp(2.5rem, 1.7rem + 3.6vw, 4.5rem);
-  --text-quote:   clamp(1.5rem, 1.1rem + 1.6vw, 2.375rem);
-  --text-phone:   clamp(2.25rem, 1rem + 5.6vw, 6rem);
+  --text-display: clamp(1.625rem, 6vw, 5.5rem);
+  --text-quote:   clamp(1.625rem, 1rem + 2.7vw, 3.25rem);
+  --text-phone:   clamp(2.1rem, 0.6rem + 7.6vw, 6rem);
   --measure:      65ch;
 
   /* Color. Green is the cut line, not the lawn. */
   --green:       #78BE20;   /* brand: fills, and accents on dark (8.6:1 on ink) */
-  --green-press: #69aa1c;   /* hover/press on green fills */
+  --green-lit:   #93d63c;   /* the lighter mowing stripe that crosses a green fill on hover */
+  --green-press: #69aa1c;   /* pressed */
   --green-ink:   #4d7a15;   /* green TEXT on light: 5.1:1 on paper, 4.7:1 on mist */
   --ink:         #0c0c0c;
   --night:       #141414;
@@ -61,18 +62,20 @@
   --s-6: 2rem;     --s-7: 3rem;    --s-8: 4rem;    --s-9: 6rem;
   --section-y: clamp(4.5rem, 3rem + 6vw, 8rem);
   --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
-  --container: 72rem;
+  --container: 78rem;
   --nav-h: 4.25rem;
 
   --radius-sm: 4px;
   --radius-md: 12px;
 
-  /* Motion (mirrored in js/main.js). Exits run ~30% faster than entrances. */
+  /* Motion (mirrored in js/motion.js). Exits run ~30% faster than entrances. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-press: 120ms;
   --dur-state: 200ms;
   --dur-menu: 350ms;
-  --dur-focal: 700ms;
+  --dur-stripe: 450ms;       /* the stripe crossing a button or a row */
+  --dur-panel: 750ms;        /* service stripes, photo morph */
+  --dur-focal: 900ms;
 }
 
 /* ── Base ─────────────────────────────────────────────── */
@@ -81,6 +84,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: var(--nav-h);
+  scrollbar-color: var(--green-ink) var(--ink);
 }
 
 body {
@@ -98,9 +102,11 @@ body {
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
 picture { display: contents; }
+source { display: none; }          /* or each one becomes a flex/grid item of its own */
 ul, ol { list-style: none; }
 figure, blockquote { margin: 0; }
 ::selection { background: var(--green); color: var(--ink); }
+button { font: inherit; color: inherit; }
 
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .icon {
@@ -186,12 +192,14 @@ p { max-width: var(--measure); }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color var(--dur-state) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  transition: background-position var(--dur-stripe) var(--ease-out), background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out), transform var(--dur-press) var(--ease-out);
 }
 .btn:active { transform: scale(0.98); }
 .btn .icon { width: 1.15rem; height: 1.15rem; stroke-width: 2; }
-.btn-green { background: var(--green); color: var(--ink); }
-.btn-green:hover { background: var(--green-press); }
+/* Hover mows a lighter stripe across the fill. */
+.btn-green { background: var(--green) linear-gradient(105deg, var(--green-lit) 50%, transparent 50%) 100% 0 / 225% 100% no-repeat; color: var(--ink); }
+.btn-green:hover { background-position: 0 0; }
+.btn-green:active { background-color: var(--green-press); background-image: none; }
 .btn-lg { min-height: 3.5rem; padding: 1rem 1.75rem; font-size: 0.875rem; }
 
 .link-arrow {
@@ -243,7 +251,23 @@ p { max-width: var(--measure); }
 }
 .logo-accent { color: var(--green); }
 
-.nav-links { display: flex; align-items: center; gap: var(--s-1); }
+/* Reading progress: the header's bottom rule is cut green as the page scrolls. */
+@supports (animation-timeline: scroll()) {
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 2px;
+    background: var(--green);
+    transform-origin: 0 50%;
+    animation: cut-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+.nav-links { position: relative; display: flex; align-items: center; gap: var(--s-1); }
+.nav-glide { position: absolute; left: 0; bottom: 0; width: 100px; height: 2px; background: var(--green); transform-origin: 0 50%; opacity: 0; transition: transform 500ms var(--ease-out), opacity var(--dur-state) var(--ease-out); pointer-events: none; }
+.nav-glide.is-on { opacity: 1; }
 .nav-links a {
   display: block;
   padding: 0.5rem 0.7rem;
@@ -255,6 +279,7 @@ p { max-width: var(--measure); }
 }
 .nav-links a:hover, .nav-links a.active { color: var(--on-dark); }
 .nav-links a.active { box-shadow: inset 0 -2px 0 var(--green); border-radius: 0; }
+.has-glide .nav-links a.active { box-shadow: none; }
 .nav-links .nav-cta {
   margin-left: var(--s-2);
   background: var(--green);
@@ -306,47 +331,60 @@ p { max-width: var(--measure); }
 /* ── Mobile call bar ──────────────────────────────────── */
 .call-bar { display: none; }
 
+/* ── The living lawn ──────────────────────────────────── */
+/* js/lawn.js draws one canvas and moves it between these hosts, with the horizon just below
+   the copy. The still picture stands in when there is no JavaScript or WebGL. */
+.lawn { position: absolute; inset: 0; z-index: -1; overflow: clip; }
+.lawn-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 900ms var(--ease-out); }
+.lawn-canvas.is-live { opacity: 1; }
+/* Hosts set --lawn-h, the space they keep clear below their copy; the still fills it. */
+.lawn-poster { display: block; position: absolute; inset: auto 0 0; height: calc(var(--lawn-h) + 1.5rem); }
+.lawn-poster img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); }
+.js:not(.no-gl) .lawn-poster { display: none; }
+.no-gl .lawn-canvas { display: none; }
+
 /* ── Hero ─────────────────────────────────────────────── */
 /* The hero slides up under the sticky header so the header can sit transparent over it. */
 .hero {
   position: relative;
   margin-top: calc(-1 * var(--nav-h) - 1px);
+  padding-block: 0;
   color: var(--on-dark);
-  background: linear-gradient(180deg, #16240e 0%, #0e170b 55%, var(--night) 100%);
-  padding-block: calc(var(--nav-h) + clamp(3.5rem, 2rem + 6vw, 7rem)) 0;
+  background: var(--night);
 }
 .nav-sentinel { position: absolute; top: calc(var(--nav-h) + 1.5rem); left: 0; width: 1px; height: 1px; pointer-events: none; }
-.hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.4fr);
-  gap: var(--s-6);
-  align-items: center;
+.hero-stage {
+  position: relative;
+  overflow-x: clip;               /* the logo lands from 1.5x, right at the edge on phones */
+  isolation: isolate;
+  min-height: clamp(38rem, calc(100svh - 6rem), 66rem);
+  padding-top: calc(var(--nav-h) + clamp(2.25rem, 7svh, 5.5rem));
+  --lawn-h: clamp(15rem, 36svh, 26rem);
+  padding-bottom: var(--lawn-h);
+  background: linear-gradient(180deg, #0c0e0c 0%, #10170d 40%, #23361a 62%, #16240e 100%);
 }
-.hero h1 { text-transform: uppercase; margin-bottom: var(--s-5); font-stretch: 106%; }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(1.25rem, 3svh, 2rem) var(--s-7); align-items: center; }
+.hero h1 { grid-column: 1 / -1; text-transform: uppercase; font-stretch: 106%; line-height: 0.96; }
 .h1-line { display: block; }
 .h1-line > span { display: block; }
 .h1-line--accent { color: var(--green); }
-.hero-sub {
-  font-size: var(--text-lead);
-  line-height: 1.5;
-  color: var(--on-dark-mid);
-  max-width: 38ch;
-  margin-bottom: var(--s-6);
-}
+.hero-sub { max-width: 42ch; margin-bottom: var(--s-5); color: rgba(255, 255, 255, 0.86); font-size: var(--text-lead); line-height: 1.5; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); }
-.hero-tagline-img { width: min(100%, 20rem); margin-inline: auto; }
-
-.trust-row {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
-  border-top: 1px solid var(--rule-dark);
+.hero-art { perspective: 700px; }
+.hero-sticker {
+  width: clamp(16rem, 27vw, 25rem);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 500ms var(--ease-out);
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
 }
+
+.trust-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .trust-row li {
   display: flex;
   align-items: center;
   gap: var(--s-3);
-  padding: var(--s-5) var(--s-4);
+  min-height: 6rem;
+  padding: var(--s-4);
   color: var(--on-dark-mid);
   font-size: var(--text-small);
   font-weight: 600;
@@ -406,11 +444,7 @@ p { max-width: var(--measure); }
 .check-list .icon { width: 1.375rem; height: 1.375rem; color: var(--green); }
 
 /* ── Services ─────────────────────────────────────────── */
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-8) var(--s-6);
-}
+.service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: var(--s-8) var(--s-6); }
 .service { display: flex; flex-direction: column; }
 .service-photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: var(--s-5); border-radius: var(--radius-md); background: var(--mist); }
 .service h3 { margin-bottom: var(--s-3); }
@@ -424,10 +458,41 @@ p { max-width: var(--measure); }
   top: 0.15em;
   width: 1.05rem;
   height: 1.05rem;
-  background: var(--green-ink);
+  background: var(--accent, var(--green-ink));
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+
+/* With JS: five mown stripes. One is open; the rest wait as strips of their photo.
+   Photos keep the open width at all times, so opening only uncovers them. */
+.is-stripes { --accent: var(--green); --focus: var(--green); --open: 5; container-type: inline-size; display: flex; gap: 0; height: clamp(28rem, 62svh, 38rem); border-radius: var(--radius-md); overflow: clip; background: var(--ink); color: var(--on-dark); }
+.is-stripes .service { --w: calc(100cqw * var(--open) / (var(--open) + 4)); position: relative; isolation: isolate; flex: 1 1 0; min-width: 0; justify-content: flex-end; padding-block: var(--s-6); overflow: clip; transition: flex-grow var(--dur-panel) var(--ease-out); }
+.is-stripes .service.is-open { flex-grow: var(--open); }
+.is-stripes .service-photo { position: absolute; z-index: -2; top: 0; left: 50%; width: calc(var(--w) + 4px); max-width: none; height: 100%; margin: 0; border-radius: 0; background: #1c2a13; transform: translateX(-50%) scale(1.08); transition: transform 1200ms var(--ease-out); }
+.is-stripes .is-open .service-photo { transform: translateX(-50%); }
+/* Two scrims cross-fade: an even shade while closed, a deep foot for the text while open. */
+.is-stripes .service::before, .is-stripes .service::after { content: ""; position: absolute; inset: 0; z-index: -1; transition: opacity var(--dur-stripe) var(--ease-out); }
+.is-stripes .service::before { background: linear-gradient(rgba(8, 14, 5, 0.40), rgba(8, 14, 5, 0.78)); }
+.is-stripes .service::after { background: linear-gradient(rgba(8, 14, 5, 0) 12%, rgba(8, 14, 5, 0.22) 30%, rgba(8, 14, 5, 0.64) 50%, rgba(8, 14, 5, 0.86) 72%, rgba(8, 14, 5, 0.94)); opacity: 0; }
+.is-stripes .service:hover::before { opacity: 0.72; }
+.is-stripes .is-open::before { opacity: 0 !important; }
+.is-stripes .is-open::after { opacity: 1; }
+.service-toggle { display: block; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; letter-spacing: inherit; }
+.service-toggle::before { content: ""; position: absolute; inset: 0; z-index: 1; }            /* the whole stripe is the target */
+.service-toggle:focus-visible { outline: none; }
+.service-toggle:focus-visible::before { outline: 3px solid var(--focus); outline-offset: -6px; border-radius: var(--radius-sm); }
+.is-stripes .is-open h3, .is-stripes .service-body { padding-inline: var(--s-6); }
+.is-stripes h3 { margin: 0; font-size: clamp(1.25rem, 2.4cqw, 1.875rem); font-weight: 800; font-stretch: 108%; }
+.is-stripes .service-body { width: var(--w); }
+.is-stripes .service-body p { margin-block: var(--s-3) var(--s-4); max-width: 44ch; color: rgba(255, 255, 255, 0.86); font-size: 1rem; }
+
+@media (min-width: 761px) {
+  .is-stripes .service:not(.is-open) { align-items: center; }
+  .is-stripes .service:not(.is-open) h3 { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
+  .is-stripes .service:not(.is-open) .service-body { position: absolute; visibility: hidden; }
+  .is-stripes .is-open .service-toggle { cursor: default; }
+}
+
 .section-cta {
   display: flex;
   flex-wrap: wrap;
@@ -447,7 +512,13 @@ p { max-width: var(--measure); }
   gap: var(--s-6);
   counter-reset: step;
 }
-/* The line the steps sit on. */
+/* With JS, js/mower.js lays a strip of turf across the page and drives a mower along it. */
+.turf { position: relative; height: 6rem; margin-bottom: var(--s-6); }
+.turf canvas { position: absolute; left: -26px; top: -26px; width: calc(100% + 52px); height: calc(100% + 52px); }
+.steps-section { overflow-x: clip; }
+.steps-wrap { position: relative; }
+/* Without it: the line the steps sit on. */
+.has-turf .steps::before { content: none; }
 .steps::before {
   content: "";
   position: absolute;
@@ -475,17 +546,66 @@ p { max-width: var(--measure); }
   font-weight: 800;
   font-stretch: 112%;
   font-variant-numeric: tabular-nums;
+  transition: background-color 300ms var(--ease-out), color 300ms var(--ease-out), scale 600ms var(--ease-out);
 }
+.steps li.is-done::before { background: var(--green); color: var(--ink); scale: 1.12; }
 .steps h3 { margin-bottom: var(--s-2); }
 .steps p { color: var(--text-mid); font-size: var(--text-small); }
 
 /* ── Gallery ──────────────────────────────────────────── */
 /* Justified rows: each photo's flex-grow and basis follow its aspect ratio, so a row shares one height. */
+.gallery .section-head { max-width: none; margin-inline: auto; }
 .gallery-grid { display: flex; flex-wrap: wrap; gap: var(--s-6) var(--s-4); }
 .gallery-item.is-landscape { flex: 133 1 18rem; }
 .gallery-item.is-portrait  { flex: 75 1 10.15rem; }
 .gallery-item img { width: 100%; border-radius: var(--radius-md); background: var(--mist); }
 .gallery-item figcaption { margin-top: var(--s-3); color: var(--text-soft); font-size: var(--text-small); }
+.shot { display: block; width: 100%; border: 0; background: var(--mist); border-radius: var(--radius-md); overflow: hidden; cursor: zoom-in; }
+.shot img { border-radius: 0; transition: scale 900ms var(--ease-out); }
+.shot:hover img { scale: 1.035; }
+
+/* Filmstrip: the section is as tall as the strip is long; its own scroll moves the strip.
+   js/gallery.js adds .is-strip only where scroll timelines exist and there is a mouse. */
+.gallery.is-strip { scroll-margin-top: calc(-1 * var(--nav-h)); padding-block: 0; view-timeline: --strip block; }
+.is-strip .gallery-pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: clamp(1.5rem, 4vh, 3rem); padding-top: var(--nav-h); overflow: clip; }
+.is-strip .section-head { margin-bottom: 0; }
+.is-strip .gallery-grid {
+  flex-wrap: nowrap;
+  gap: var(--s-5);
+  width: max-content;
+  margin: 0;
+  padding-inline: max(var(--gutter), (100vw - var(--container)) / 2);
+  animation: strip-run linear both;
+  animation-timeline: --strip;
+  animation-range: contain 0% contain 100%;
+}
+@keyframes strip-run { to { transform: translateX(var(--travel, 0)); } }
+.is-strip .gallery-item.is-landscape, .is-strip .gallery-item.is-portrait { --h: clamp(19rem, 56vh, 38rem); flex: none; }
+.is-strip .is-landscape { width: calc(var(--h) * 4 / 3); }
+.is-strip .is-portrait { width: calc(var(--h) * 3 / 4); }
+.is-strip .shot { height: var(--h); }
+/* The photo drifts against its frame, so the strip has depth. */
+.is-strip .shot img { width: 112%; max-width: none; height: 100%; object-fit: cover; animation: strip-drift linear both; animation-timeline: --strip; animation-range: contain 0% contain 100%; }
+@keyframes strip-drift { from { transform: translateX(0); } to { transform: translateX(-10.7%); } }
+.js .gallery.is-strip .gallery-grid .is-extra { display: block; }
+.js .is-strip .gallery-more { display: none; }
+
+/* Lightbox */
+.lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; background: var(--ink); color: var(--on-dark); --focus: var(--green); }
+.lightbox::backdrop { background: var(--ink); }
+.lightbox-open { overflow: hidden; }
+.lightbox figure { display: grid; place-content: center; justify-items: center; gap: var(--s-4); height: 100%; padding: 4.5rem var(--gutter) 5.5rem; }
+.lightbox-frame { --fit: min(100vw - 2 * var(--gutter), (100dvh - 13rem) * var(--ratio, 1.33)); width: var(--fit); aspect-ratio: var(--ratio, 1.33); border-radius: var(--radius-md); overflow: hidden; touch-action: pan-y; user-select: none; }
+.lightbox-frame img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.lightbox figcaption { color: var(--on-dark-mid); font-size: var(--text-small); text-align: center; }
+.lightbox-btn { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; border: 0; border-radius: var(--radius-sm); background: var(--charcoal); cursor: pointer; transition: background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out); }
+.lightbox-btn:hover { background: var(--green); color: var(--ink); }
+.lightbox-close { top: var(--s-4); right: var(--gutter); }
+.lightbox-prev, .lightbox-next { bottom: var(--s-5); }
+.lightbox-prev { left: calc(50% - 3.5rem); }
+.lightbox-next { right: calc(50% - 3.5rem); }
+.flip { transform: scaleX(-1); }
+
 /* With JS, extra photos wait behind "See More Results"; without JS every photo shows and the button stays hidden. */
 .gallery-more { display: none; margin-top: var(--s-7); }
 .js .gallery-more { display: flex; }
@@ -520,15 +640,16 @@ p { max-width: var(--measure); }
   gap: var(--s-3);
   height: 100%;
   padding: var(--s-6) var(--s-5);
-  background: var(--night);
+  background: var(--night) linear-gradient(105deg, var(--green) 50%, transparent 50%) 100% 0 / 225% 100% no-repeat;
   font-size: var(--text-title);
   font-weight: 700;
   font-stretch: 108%;
-  transition: color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out);
+  transition: background-position var(--dur-stripe) var(--ease-out), color var(--dur-state) var(--ease-out);
 }
 .channels .icon--brand { width: 1.5rem; height: 1.5rem; }
-.channels .arrow { margin-left: auto; color: var(--green); transition: transform var(--dur-state) var(--ease-out); }
-.channels a:hover { background: var(--charcoal); }
+.channels .arrow { margin-left: auto; color: var(--green); transition: transform var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out); }
+.channels a:hover { background-position: 0 0; color: var(--ink); }
+.channels a:hover .arrow { color: var(--ink); }
 .channels a:hover .arrow { transform: translateX(4px); }
 
 /* ── Testimonials ─────────────────────────────────────── */
@@ -536,26 +657,35 @@ p { max-width: var(--measure); }
 .quote blockquote p { color: var(--text); }
 .quote figcaption { margin-top: var(--s-4); font-size: var(--text-small); font-weight: 700; font-stretch: 108%; }
 .quote figcaption::before { content: "— "; color: var(--green-ink); }
-.quote--featured { margin-bottom: var(--s-8); padding-bottom: var(--s-8); border-bottom: 1px solid var(--rule); }
+.quote--featured { margin-bottom: clamp(3rem, 2rem + 3vw, 5rem); }
 .quote--featured blockquote p {
-  max-width: 30ch;
+  max-width: 27em;
   font-size: var(--text-quote);
   font-weight: 600;
   font-stretch: 104%;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.quote-grid { columns: 3 17rem; column-gap: var(--s-7); }
-.quote-grid .quote { break-inside: avoid; margin-bottom: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--rule); }
+/* The other five read as a ledger: who, then what they said. */
+.quote-rows .quote { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--s-2) var(--s-6); padding-block: var(--s-5); }
+.quote-rows .quote::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--rule); transform-origin: 0 50%; }
+.quote-rows .quote::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--green-ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--dur-panel) var(--ease-out); }
+.quote-rows .quote:hover::after { transform: scaleX(1); }
+.quote-rows blockquote { order: 1; }
+.quote-rows blockquote p { font-size: var(--text-lead); line-height: 1.5; }
+.quote-rows figcaption { margin-top: 0; font-size: var(--text-body); line-height: 1.85; }
 
 /* ── Contact ──────────────────────────────────────────── */
-.contact { background: var(--night); color: var(--on-dark); }
+.contact { position: relative; isolation: isolate; overflow-x: clip; min-height: min(100svh, 62rem); --lawn-h: clamp(17rem, 42svh, 26rem); padding-bottom: var(--lawn-h); background: linear-gradient(180deg, #0a0c0b 0%, #0f160f 45%, #1b2a15 64%, #101a0c 100%); color: var(--on-dark); }
+.contact > .container { padding-bottom: var(--s-6); }
+.contact-action { margin-top: var(--s-6); }
 .contact-lead { margin: var(--s-4) 0 var(--s-6); color: var(--on-dark-mid); font-size: var(--text-lead); line-height: 1.5; max-width: 42ch; }
 .phone-big {
   display: inline-block;
   color: var(--green);
   font-size: var(--text-phone);
+  white-space: nowrap;
   font-weight: 900;
   font-stretch: 115%;
   font-variant-numeric: tabular-nums;
@@ -572,7 +702,7 @@ p { max-width: var(--measure); }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 var(--s-6);
-  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  margin-top: clamp(2rem, 1.25rem + 2vw, 3rem);
 }
 .contact-details li {
   display: flex;
@@ -635,17 +765,85 @@ p { max-width: var(--measure); }
 }
 
 /* ── Motion ───────────────────────────────────────────── */
-/* Focal moment, "the fresh-cut stripe": the white line rises from behind its mask,
-   then the green line is cut in left to right. CSS so it starts with first paint;
-   the CTA, sub-copy and trust row never animate. */
+/* One idea throughout: things are mown. The focal moment is the hero: the white line rises,
+   the green line is cut in left to right, and js/lawn.js mows the lawn below it in the same
+   direction. The headline is CSS so it starts with first paint; the CTA never waits. */
+@keyframes line-rise { from { transform: translateY(105%); } }
+@keyframes stripe-cut { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes cut-x { from { transform: scaleX(0); } }
+@keyframes slap-on { from { opacity: 0; scale: 1.5; rotate: 12deg; } }
+@keyframes ink-in { from { color: #757575; } }
+@keyframes level { to { transform: scaleY(0); } }
+@keyframes copy-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes label-in { from { opacity: 0; } }
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .js .h1-line { overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-  .js .h1-line:first-child > span { animation: line-rise 600ms var(--ease-out) both; }
-  .js .h1-line--accent > span { animation: stripe-cut var(--dur-focal) var(--ease-out) 120ms both; }
+  .js .h1-line:first-child > span { animation: line-rise 700ms var(--ease-out) both; }
+  .js .h1-line--accent > span { animation: stripe-cut var(--dur-focal) var(--ease-out) 160ms both; }
+  .js .hero-sticker { animation: slap-on 520ms cubic-bezier(0.3, 0.9, 0.3, 1) 900ms both; }
+
+  /* Service stripes: text arrives after the stripe has opened. */
+  .is-stripes .is-open h3 { animation: copy-in 600ms var(--ease-out) 120ms both; }
+  .is-stripes .is-open .service-body > div { animation: copy-in 700ms var(--ease-out) 200ms both; }
+  .is-stripes .service:not(.is-open) h3 { animation: label-in 500ms var(--ease-out) 260ms both; }
+
+  /* Entrances. js/motion.js adds .will-enter only to things still below the screen. */
+  .check-list li { position: relative; }
+  .will-enter.check-list li { border-top-color: transparent; }
+  .will-enter.check-list li::before { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--rule-dark); transform-origin: 0 50%; transform: scaleX(0); transition: transform 900ms var(--ease-out) calc(var(--i) * 80ms); }
+  .has-entered.check-list li::before { transform: none; }
+  .will-enter.check-list .icon { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 900ms var(--ease-out) calc(var(--i) * 80ms + 160ms), opacity 60ms linear calc(var(--i) * 80ms + 160ms); }
+  .has-entered.check-list .icon { stroke-dashoffset: 0; opacity: 1; }
+
+  .will-enter.is-stripes .service { clip-path: inset(0 0 100% 0); transition: flex-grow var(--dur-panel) var(--ease-out), clip-path 1000ms var(--ease-out) calc(var(--i) * 90ms); }
+  .will-enter.is-stripes .service:nth-child(even) { clip-path: inset(100% 0 0 0); }
+  .will-enter.is-stripes { background: none; }
+  .has-entered.is-stripes .service.service { clip-path: inset(0 0 0 0); }
+
+  .will-enter.quote::before { transform: scaleX(0); transition: transform 1000ms var(--ease-out); }
+  .has-entered.quote::before { transform: none; }
+
+  .is-split .word { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+  .is-split .word > span { display: inline-block; transform: translateY(112%); }
+
+  .dial { display: inline-flex; }
+  .dial-cell { display: inline-block; height: 1em; overflow: clip; overflow-clip-margin: 0.02em; }
+  .dial-cell > span { display: flex; flex-direction: column; }
+  .dial-cell > span > span { height: 1em; }
+
+  @supports (animation-timeline: view()) {
+    .hero-inner { animation: hero-leave linear both; animation-timeline: scroll(root); animation-range: 0 80svh; }
+    @keyframes hero-leave { to { transform: translateY(9svh); opacity: 0.25; } }
+
+    .is-inking { view-timeline: --ink block; }
+    .is-inking span { animation: ink-in linear both; animation-timeline: --ink; animation-range: cover calc(16% + var(--i) / var(--n) * 30%) cover calc(24% + var(--i) / var(--n) * 30%); }
+
+    .owner-photo { overflow: clip; border-radius: var(--radius-md); }
+    .owner-photo img { animation: photo-drift linear both; animation-timeline: view(); }
+    @keyframes photo-drift { from { transform: scale(1.12) translateY(-3.5%); } to { transform: scale(1.12) translateY(3.5%); } }
+
+    .why, .videos { position: relative; }
+    .mown-edge { position: absolute; overflow-x: clip; inset: auto 0 calc(100% - 1px) 0; height: 5rem; display: flex; align-items: flex-end; view-timeline: --edge block; pointer-events: none; }
+    .mown-edge span { flex: 1; margin-right: -0.5px; background: var(--night); transform-origin: 50% 100%; animation: level linear both; animation-timeline: --edge; animation-range: cover 8% cover 58%; }
+    .contact .mown-edge span { background: #0a0c0b; }
+  }
 }
-@keyframes line-rise { from { transform: translateY(105%); } }
-@keyframes stripe-cut { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* View transitions: the page wipe, the photo morph, and stepping between photos. */
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+:root[data-vt="wipe"]::view-transition-old(root), :root[data-vt="wipe"]::view-transition-new(root) { animation: none; }
+:root[data-vt="wipe"] .site-header { view-transition-name: site-header; }
+:root[data-vt="wipe"] .call-bar { view-transition-name: call-bar; }
+::view-transition-group(photo) { animation-duration: 520ms; animation-timing-function: var(--ease-out); }
+::view-transition-old(photo), ::view-transition-new(photo) { height: 100%; width: 100%; object-fit: cover; }
+:root[data-vt="photo"]::view-transition-old(root), :root[data-vt="photo"]::view-transition-new(root) { animation-duration: 320ms; }
+@keyframes slide-out { to { clip-path: inset(0 100% 0 0); } }
+:root[data-vt="next"]::view-transition-old(root) { z-index: 1; animation: slide-out 520ms var(--ease-out) both; }
+:root[data-vt="prev"]::view-transition-old(root) { z-index: 1; animation: slide-out 520ms var(--ease-out) both; animation-name: slide-back; }
+@keyframes slide-back { to { clip-path: inset(0 0 0 100%); } }
+:root[data-vt="next"]::view-transition-new(root), :root[data-vt="prev"]::view-transition-new(root) { animation: none; }
 
 /* Reduced motion: nothing moves; state changes become short crossfades. */
 @media (prefers-reduced-motion: reduce) {
@@ -655,6 +853,7 @@ p { max-width: var(--measure); }
     transition-duration: 150ms !important;
     transition-delay: 0s !important;
   }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
 /* ── Responsive ───────────────────────────────────────── */
@@ -695,7 +894,8 @@ p { max-width: var(--measure); }
     transition-delay: 0s;
   }
   .js .nav-links a { padding: 0.875rem 0; font-size: var(--text-body); border-bottom: 1px solid var(--rule-dark); }
-  .js .nav-links a.active { box-shadow: none; color: var(--green); }
+  .js .nav-links a.active:not(.nav-cta) { box-shadow: none; color: var(--green); }
+  .js .nav-glide { display: none; }
   .js .nav-links .nav-cta { margin: var(--s-5) 0 0; padding: 0.875rem; text-align: center; border-bottom: 0; }
 }
 
@@ -707,7 +907,7 @@ p { max-width: var(--measure); }
     inset: auto 0 0 0;
     z-index: 90;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 0.8fr 1fr;
     gap: var(--s-2);
     padding: var(--s-2) var(--gutter) calc(var(--s-2) + env(safe-area-inset-bottom));
     background: var(--ink);
@@ -731,18 +931,23 @@ p { max-width: var(--measure); }
 }
 
 @media (max-width: 960px) {
-  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-7); }
-  .steps::before { display: none; }
+  /* The turf turns and runs down the left of the steps. */
+  .steps { grid-template-columns: 1fr; gap: var(--s-7); }
+  .steps::before { top: 1.5rem; bottom: 1.5rem; left: calc(1.5rem - 1px); right: auto; width: 2px; height: auto; }
+  .steps li { display: grid; grid-template-columns: 3rem 1fr; column-gap: var(--s-4); }
+  .steps li::before { grid-row: span 2; margin: 0; }
+  .turf { position: absolute; top: 0; bottom: 0; left: var(--gutter); width: 3.5rem; height: auto; margin: 0; }
+  .has-turf .steps { padding: var(--s-5) 0 var(--s-6) 5rem; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 900px) {
   .hero-inner, .owner-grid, .why-grid { grid-template-columns: 1fr; }
-  .hero-inner { gap: var(--s-6); }
-  .hero-tagline-img { width: min(58%, 14rem); margin: 0; }
+  .hero-inner { position: relative; }
+  .hero-art { position: absolute; right: 0; bottom: -0.75rem; }
+  .hero-sticker { width: clamp(9.25rem, 34vw - 7rem, 15rem); }  /* the room left beside both actions */
   .trust-row { grid-template-columns: 1fr 1fr; column-gap: var(--s-5); }
-  .trust-row li, .trust-row li:first-child, .trust-row li + li { padding: var(--s-4) 0; border-left: 0; border-bottom: 1px solid var(--rule-dark); }
+  .trust-row li, .trust-row li:first-child, .trust-row li + li { min-height: 0; padding: var(--s-4) 0; border-left: 0; border-bottom: 1px solid var(--rule-dark); }
   .trust-row li:last-child { grid-column: 1 / -1; border-bottom: 0; }
   .why-mascot { max-width: 16rem; }
   .owner-photo { max-width: 28rem; }
@@ -750,15 +955,52 @@ p { max-width: var(--measure); }
   .contact-details { grid-template-columns: 1fr; gap: var(--s-4); }
 }
 
+@media (max-width: 760px) {
+  /* Stripes lie down and stack; each opens on its own. */
+  .is-stripes { display: block; height: auto; }
+  .is-stripes .service { --w: 100cqw; padding-block: 0; }
+  .is-stripes h3, .is-stripes .is-open h3, .is-stripes .service-body { padding-inline: var(--s-5); }
+  .is-stripes .service-photo { left: 0; width: 100%; transform: scale(1.08); }
+  .is-stripes .is-open .service-photo { transform: none; }
+  .is-stripes h3 { font-size: 1.375rem; }
+  .service-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding-block: 1.75rem; transition: padding var(--dur-panel) var(--ease-out); }
+  .is-open .service-toggle { padding-block: 11rem 0; }
+  .service-toggle::after { content: ""; width: 1.125rem; height: 1.125rem; background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px 100% no-repeat; transition: rotate var(--dur-panel) var(--ease-out); }
+  .is-open .service-toggle::after { rotate: 135deg; }
+  .is-stripes .service-body { display: grid; grid-template-rows: 0fr; width: auto; visibility: hidden; transition: grid-template-rows var(--dur-panel) var(--ease-out), visibility 0s linear var(--dur-panel); }
+  .is-stripes .is-open .service-body { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+  .service-body > div { overflow: clip; min-height: 0; }
+  .is-stripes .is-open .ticks { padding-bottom: var(--s-5); }
+}
+
 @media (max-width: 600px) {
-  .service-grid { grid-template-columns: 1fr; gap: var(--s-7); }
+  .service-grid { gap: var(--s-7); }
+  .is-stripes { gap: 0; }
+  .hero-stage { min-height: calc(100svh - 4.25rem); padding-top: calc(var(--nav-h) + 1.5rem); --lawn-h: 13.5rem; }
+  .hero h1 { font-size: 8.5vw; line-height: 1; }      /* "The Lawn Expert" fills the line exactly */
+  .hero-art { bottom: -1.25rem; }
+  .hero-sticker { width: min(10.5rem, 60vw - 4.4rem); }  /* stays clear of "Our Services" at 320px */
+  .hero-actions .btn { width: 100%; padding-inline: 0.75rem; letter-spacing: 0.03em; }
   .check-list { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr; gap: var(--s-6); }
-  .steps::before { display: block; top: 1.5rem; bottom: 1.5rem; left: calc(1.5rem - 1px); right: auto; width: 2px; height: auto; }
-  .steps li { display: grid; grid-template-columns: 3rem 1fr; column-gap: var(--s-4); }
-  .steps li::before { grid-row: span 2; margin: 0; }
+  .quote-rows .quote { grid-template-columns: 1fr; }
+  .quote-rows blockquote { order: 0; }
   .channels { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: 1fr; gap: var(--s-6); }
+}
+
+@media (min-width: 601px) and (max-width: 767px) {
+  .hero-art { bottom: 4.25rem; }      /* no room beside the actions here, so it sits beside the intro */
+  .hero-sub { max-width: min(42ch, 100% - 10.5rem); }
+}
+
+@media (max-width: 379px) {
+  .call-bar { grid-template-columns: 0.66fr 1fr; padding-inline: var(--s-3); }
+  .call-bar a { gap: 0.35rem; font-size: 0.875rem; }
+}
+
+@media print {
+  .lawn, .call-bar, .turf, .mown-edge { display: none; }
+  .hero, .contact, .why, .videos { color: #000; background: none; }
 }
 
 .nowrap { white-space: nowrap; }

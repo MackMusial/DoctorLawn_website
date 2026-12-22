@@ -10,6 +10,8 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="modulepreload" href="js/motion.js" />
+  <link rel="modulepreload" href="js/lawn.js" />
 
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -72,28 +74,28 @@
 <body>
   <!-- Icon sprite: Lucide v1.87.0 (ISC) and Simple Icons v16.39.0 (CC0). Use: <svg class="icon"><use href="#i-NAME"/></svg> -->
   <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
-    <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
-    <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></symbol>
-    <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
-    <symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
-    <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"/><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
-    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
-    <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
-    <symbol id="i-paw-print" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
-    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path pathLength="1" d="M5 12h14"/><path pathLength="1" d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-badge-check" viewBox="0 0 24 24"><path pathLength="1" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"/><path pathLength="1" d="m16 9-5.5 5.5L8 12"/></symbol>
+    <symbol id="i-calendar-days" viewBox="0 0 24 24"><path pathLength="1" d="M8 2v3"/><path pathLength="1" d="M16 2v3"/><rect pathLength="1" x="3" y="3" width="18" height="18" rx="2"/><path pathLength="1" d="M3 9h18"/><path pathLength="1" d="M8 13h.01"/><path pathLength="1" d="M12 13h.01"/><path pathLength="1" d="M16 13h.01"/><path pathLength="1" d="M8 17h.01"/><path pathLength="1" d="M12 17h.01"/><path pathLength="1" d="M16 17h.01"/></symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="12" r="10"/><path pathLength="1" d="m16 9-5.5 5.5L8 12"/></symbol>
+    <symbol id="i-flask-conical" viewBox="0 0 24 24"><path pathLength="1" d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path pathLength="1" d="M6.453 15h11.094"/><path pathLength="1" d="M8.5 2h7"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path pathLength="1" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path pathLength="1" d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path pathLength="1" d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"/><path pathLength="1" d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path pathLength="1" d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect pathLength="1" x="2" y="4" width="20" height="16" rx="2"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path pathLength="1" d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle pathLength="1" cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path pathLength="1" d="M4 5h16"/><path pathLength="1" d="M4 12h16"/><path pathLength="1" d="M4 19h16"/></symbol>
+    <symbol id="i-message-circle" viewBox="0 0 24 24"><path pathLength="1" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
+    <symbol id="i-paw-print" viewBox="0 0 24 24"><circle pathLength="1" cx="11" cy="4" r="2"/><circle pathLength="1" cx="18" cy="8" r="2"/><circle pathLength="1" cx="20" cy="16" r="2"/><path pathLength="1" d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path pathLength="1" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path pathLength="1" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path pathLength="1" d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-si-facebook" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
     <symbol id="i-si-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
     <symbol id="i-si-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
     <symbol id="i-si-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
-    <symbol id="i-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></symbol>
-    <symbol id="i-spray-can" viewBox="0 0 24 24"><path d="m12 19 8-3"/><path d="M14 6h-2"/><path d="M18 8.172V5a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.172"/><path d="m20 11-8 3"/><path d="M20 20a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3z"/><path d="M4 10h.01"/><path d="M4 2h.01"/><path d="M4 6h.01"/><path d="M8 4h.01"/><path d="M8 8h.01"/></symbol>
-    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M5 21h14"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-snowflake" viewBox="0 0 24 24"><path pathLength="1" d="m10 20-1.25-2.5L6 18"/><path pathLength="1" d="M10 4 8.75 6.5 6 6"/><path pathLength="1" d="m14 20 1.25-2.5L18 18"/><path pathLength="1" d="m14 4 1.25 2.5L18 6"/><path pathLength="1" d="m17 21-3-6h-4"/><path pathLength="1" d="m17 3-3 6 1.5 3"/><path pathLength="1" d="M2 12h6.5L10 9"/><path pathLength="1" d="m20 10-1.5 2 1.5 2"/><path pathLength="1" d="M22 12h-6.5L14 15"/><path pathLength="1" d="m4 10 1.5 2L4 14"/><path pathLength="1" d="m7 21 3-6-1.5-3"/><path pathLength="1" d="m7 3 3 6h4"/></symbol>
+    <symbol id="i-spray-can" viewBox="0 0 24 24"><path pathLength="1" d="m12 19 8-3"/><path pathLength="1" d="M14 6h-2"/><path pathLength="1" d="M18 8.172V5a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.172"/><path pathLength="1" d="m20 11-8 3"/><path pathLength="1" d="M20 20a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3z"/><path pathLength="1" d="M4 10h.01"/><path pathLength="1" d="M4 2h.01"/><path pathLength="1" d="M4 6h.01"/><path pathLength="1" d="M8 4h.01"/><path pathLength="1" d="M8 8h.01"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path pathLength="1" d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path pathLength="1" d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path pathLength="1" d="M5 21h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path pathLength="1" d="M18 6 6 18"/><path pathLength="1" d="m6 6 12 12"/></symbol>
   </svg>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -126,17 +128,21 @@
     <!-- ─── HOME ──────────────────────────────────────────── -->
     <section class="hero" id="home">
       <span class="nav-sentinel" aria-hidden="true"></span>
-      <div class="container hero-inner">
-        <div class="hero-text">
+      <div class="hero-stage">
+        <!-- The living lawn is drawn here by js/lawn.js. The picture stands in without JavaScript or WebGL. -->
+        <div class="lawn" data-lawn="dawn" aria-hidden="true"><picture class="lawn-poster"><source type="image/avif" srcset="images/opt/lawn-poster-dawn-900.avif 900w, images/opt/lawn-poster-dawn-1800.avif 1800w" sizes="100vw"><img src="images/opt/lawn-poster-dawn-1800.jpg" srcset="images/opt/lawn-poster-dawn-900.jpg 900w, images/opt/lawn-poster-dawn-1800.jpg 1800w" sizes="100vw" alt="" width="1800" height="700" loading="lazy"></picture></div>
+        <div class="container hero-inner" data-lawn-clear>
           <h1><span class="h1-line"><span>The Lawn Expert</span></span> <span class="h1-line h1-line--accent"><span>Your Neighbors Trust</span></span></h1>
-          <p class="hero-sub">Professional Fertilization, Weed Control, and Lawn Restoration Services Throughout Downriver Michigan.</p>
-          <div class="hero-actions">
-            <a href="sms:+13134874949" class="btn btn-green btn-lg"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg><span>Text or Call Us: <span class="nowrap">313-487-4949</span></span></a>
-            <a href="#services" class="link-arrow">Our Services <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <div class="hero-text">
+            <p class="hero-sub">Professional Fertilization, Weed Control, and Lawn Restoration Services Throughout Downriver Michigan.</p>
+            <div class="hero-actions">
+              <a href="sms:+13134874949" class="btn btn-green btn-lg"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg><span>Text or Call Us: <span class="nowrap">313-487-4949</span></span></a>
+              <a href="#services" class="link-arrow">Our Services <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
           </div>
-        </div>
-        <div class="hero-art">
-          <picture><source type="image/avif" srcset="images/opt/green-grass-bare-feet-trim-396.avif 396w" sizes="(max-width: 900px) 14rem, 20rem"><source type="image/webp" srcset="images/opt/green-grass-bare-feet-trim-396.webp 396w" sizes="(max-width: 900px) 14rem, 20rem"><img src="images/opt/green-grass-bare-feet-trim-396.png" srcset="images/opt/green-grass-bare-feet-trim-396.png 396w" sizes="(max-width: 900px) 14rem, 20rem" alt="Green Grass Bare Feet — DoctorLawn" width="396" height="174" fetchpriority="high" class="hero-tagline-img"></picture>
+          <div class="hero-art">
+            <img src="images/green-grass-bare-feet-logo.svg" alt="Green Grass Bare Feet — DoctorLawn" width="1332" height="578" class="hero-sticker">
+          </div>
         </div>
       </div>
       <div class="container">
@@ -194,55 +200,65 @@
         </header>
         <ul class="service-grid">
           <li class="service">
-            <picture><source type="image/avif" srcset="images/opt/service-fertilization-400.avif 400w, images/opt/service-fertilization-720.avif 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px"><source type="image/webp" srcset="images/opt/service-fertilization-400.webp 400w, images/opt/service-fertilization-720.webp 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px"><img class="service-photo" src="images/opt/service-fertilization-720.jpg" srcset="images/opt/service-fertilization-400.jpg 400w, images/opt/service-fertilization-720.jpg 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px" alt="Thick, healthy green lawn after fertilization treatment" width="720" height="480" loading="lazy"></picture>
+            <picture><source type="image/avif" srcset="images/opt/service-fertilization-640.avif 640w, images/opt/service-fertilization-1260.avif 1260w" sizes="(max-width: 760px) 94vw, 720px"><source type="image/webp" srcset="images/opt/service-fertilization-640.webp 640w, images/opt/service-fertilization-1260.webp 1260w" sizes="(max-width: 760px) 94vw, 720px"><img class="service-photo" src="images/opt/service-fertilization-1260.jpg" srcset="images/opt/service-fertilization-640.jpg 640w, images/opt/service-fertilization-1260.jpg 1260w" sizes="(max-width: 760px) 94vw, 720px" alt="Thick, bright green grass" width="1260" height="1050" loading="lazy"></picture>
             <h3>Lawn Fertilization</h3>
-            <p>Nutrient-rich treatments designed for Michigan lawns. Thick, green, healthy grass all season long.</p>
-            <ul class="ticks">
-              <li>Granular &amp; liquid applications</li>
-              <li>Slow-release nitrogen formulas</li>
-              <li>Balanced N-P-K programs</li>
-            </ul>
+            <div class="service-body"><div>
+              <p>Nutrient-rich treatments designed for Michigan lawns. Thick, green, healthy grass all season long.</p>
+              <ul class="ticks">
+                <li>Granular &amp; liquid applications</li>
+                <li>Slow-release nitrogen formulas</li>
+                <li>Balanced N-P-K programs</li>
+              </ul>
+            </div></div>
           </li>
           <li class="service">
-            <picture><source type="image/avif" srcset="images/opt/service-weed-control-400.avif 400w, images/opt/service-weed-control-720.avif 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px"><source type="image/webp" srcset="images/opt/service-weed-control-400.webp 400w, images/opt/service-weed-control-720.webp 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px"><img class="service-photo" src="images/opt/service-weed-control-720.jpg" srcset="images/opt/service-weed-control-400.jpg 400w, images/opt/service-weed-control-720.jpg 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px" alt="Weed growing in a lawn before treatment" width="720" height="480" loading="lazy"></picture>
+            <picture><source type="image/avif" srcset="images/opt/service-weed-control-640.avif 640w, images/opt/service-weed-control-1260.avif 1260w" sizes="(max-width: 760px) 94vw, 720px"><source type="image/webp" srcset="images/opt/service-weed-control-640.webp 640w, images/opt/service-weed-control-1260.webp 1260w" sizes="(max-width: 760px) 94vw, 720px"><img class="service-photo" src="images/opt/service-weed-control-1260.jpg" srcset="images/opt/service-weed-control-640.jpg 640w, images/opt/service-weed-control-1260.jpg 1260w" sizes="(max-width: 760px) 94vw, 720px" alt="Dandelion gone to seed in a dewy lawn" width="1260" height="1050" loading="lazy"></picture>
             <h3>Weed Control</h3>
-            <p>Pre- and post-emergent programs that stop weeds before they start and eliminate the ones already there.</p>
-            <ul class="ticks">
-              <li>Pre-emergent crabgrass control</li>
-              <li>Broadleaf weed treatment</li>
-              <li>Grub prevention</li>
-            </ul>
+            <div class="service-body"><div>
+              <p>Pre- and post-emergent programs that stop weeds before they start and eliminate the ones already there.</p>
+              <ul class="ticks">
+                <li>Pre-emergent crabgrass control</li>
+                <li>Broadleaf weed treatment</li>
+                <li>Grub prevention</li>
+              </ul>
+            </div></div>
           </li>
           <li class="service">
-            <picture><source type="image/avif" srcset="images/opt/service-restoration-400.avif 400w, images/opt/service-restoration-720.avif 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px"><source type="image/webp" srcset="images/opt/service-restoration-400.webp 400w, images/opt/service-restoration-720.webp 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px"><img class="service-photo" src="images/opt/service-restoration-720.jpg" srcset="images/opt/service-restoration-400.jpg 400w, images/opt/service-restoration-720.jpg 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px" alt="Restored, healthy residential lawn and landscaping" width="720" height="480" loading="lazy"></picture>
+            <picture><source type="image/avif" srcset="images/opt/service-restoration-640.avif 640w, images/opt/service-restoration-1260.avif 1260w" sizes="(max-width: 760px) 94vw, 720px"><source type="image/webp" srcset="images/opt/service-restoration-640.webp 640w, images/opt/service-restoration-1260.webp 1260w" sizes="(max-width: 760px) 94vw, 720px"><img class="service-photo" src="images/opt/service-restoration-1260.jpg" srcset="images/opt/service-restoration-640.jpg 640w, images/opt/service-restoration-1260.jpg 1260w" sizes="(max-width: 760px) 94vw, 720px" alt="New blades of green grass coming up" width="1260" height="1050" loading="lazy"></picture>
             <h3>Lawn Restoration</h3>
-            <p>Bring a struggling lawn back to life. We diagnose the problem and build a plan that gets real results.</p>
-            <ul class="ticks">
-              <li>Thin or bare patch recovery</li>
-              <li>Overseeding programs</li>
-              <li>Drought &amp; stress recovery</li>
-            </ul>
+            <div class="service-body"><div>
+              <p>Bring a struggling lawn back to life. We diagnose the problem and build a plan that gets real results.</p>
+              <ul class="ticks">
+                <li>Thin or bare patch recovery</li>
+                <li>Overseeding programs</li>
+                <li>Drought &amp; stress recovery</li>
+              </ul>
+            </div></div>
           </li>
 
           <li class="service">
-            <picture><source type="image/avif" srcset="images/opt/service-seasonal-400.avif 400w, images/opt/service-seasonal-720.avif 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px"><source type="image/webp" srcset="images/opt/service-seasonal-400.webp 400w, images/opt/service-seasonal-720.webp 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px"><img class="service-photo" src="images/opt/service-seasonal-720.jpg" srcset="images/opt/service-seasonal-400.jpg 400w, images/opt/service-seasonal-720.jpg 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px" alt="Lawn care technician applying a seasonal treatment to a lawn" width="720" height="480" loading="lazy"></picture>
+            <picture><source type="image/avif" srcset="images/opt/service-seasonal-640.avif 640w, images/opt/service-seasonal-1260.avif 1260w" sizes="(max-width: 760px) 94vw, 720px"><source type="image/webp" srcset="images/opt/service-seasonal-640.webp 640w, images/opt/service-seasonal-1260.webp 1260w" sizes="(max-width: 760px) 94vw, 720px"><img class="service-photo" src="images/opt/service-seasonal-1260.jpg" srcset="images/opt/service-seasonal-640.jpg 640w, images/opt/service-seasonal-1260.jpg 1260w" sizes="(max-width: 760px) 94vw, 720px" alt="Sunrise over a lawn" width="1260" height="1050" loading="lazy"></picture>
             <h3>Seasonal Programs</h3>
-            <p>A multi-visit program covering your lawn from spring green-up through fall winterizing.</p>
-            <ul class="ticks">
-              <li>4–8 application rounds</li>
-              <li>Pre-emergent weed control</li>
-              <li>Grub control</li>
-            </ul>
+            <div class="service-body"><div>
+              <p>A multi-visit program covering your lawn from spring green-up through fall winterizing.</p>
+              <ul class="ticks">
+                <li>4–8 application rounds</li>
+                <li>Pre-emergent weed control</li>
+                <li>Grub control</li>
+              </ul>
+            </div></div>
           </li>
           <li class="service">
-            <picture><source type="image/avif" srcset="images/opt/service-winterizer-400.avif 400w, images/opt/service-winterizer-720.avif 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px"><source type="image/webp" srcset="images/opt/service-winterizer-400.webp 400w, images/opt/service-winterizer-720.webp 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px"><img class="service-photo" src="images/opt/service-winterizer-720.jpg" srcset="images/opt/service-winterizer-400.jpg 400w, images/opt/service-winterizer-720.jpg 720w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 360px" alt="Frosty fall leaves on a lawn before winterizing" width="720" height="480" loading="lazy"></picture>
+            <picture><source type="image/avif" srcset="images/opt/service-winterizer-640.avif 640w, images/opt/service-winterizer-1260.avif 1260w" sizes="(max-width: 760px) 94vw, 720px"><source type="image/webp" srcset="images/opt/service-winterizer-640.webp 640w, images/opt/service-winterizer-1260.webp 1260w" sizes="(max-width: 760px) 94vw, 720px"><img class="service-photo" src="images/opt/service-winterizer-1260.jpg" srcset="images/opt/service-winterizer-640.jpg 640w, images/opt/service-winterizer-1260.jpg 1260w" sizes="(max-width: 760px) 94vw, 720px" alt="Golden fall leaves on a green lawn" width="1260" height="1050" loading="lazy"></picture>
             <h3>Fall Winterizer</h3>
-            <p>The most important treatment of the year. Stores energy in roots so your lawn bounces back strong in spring.</p>
-            <ul class="ticks">
-              <li>High-potassium formulas</li>
-              <li>Root strengthening treatment</li>
-              <li>Cold tolerance improvement</li>
-            </ul>
+            <div class="service-body"><div>
+              <p>The most important treatment of the year. Stores energy in roots so your lawn bounces back strong in spring.</p>
+              <ul class="ticks">
+                <li>High-potassium formulas</li>
+                <li>Root strengthening treatment</li>
+                <li>Cold tolerance improvement</li>
+              </ul>
+            </div></div>
           </li>
         </ul>
         <div class="section-cta">
@@ -258,7 +274,9 @@
           <h2 id="how-title">How It <span class="accent">Works</span></h2>
           <p>Getting started is simple. Here's what to expect when you text DoctorLawn.</p>
         </header>
-        <ol class="steps">
+      </div>
+      <div class="steps-wrap">
+        <ol class="steps container">
           <li>
             <h3>Reach Out</h3>
             <p>Give us a text and tell us a bit about your yard and what you're looking for.</p>
@@ -281,12 +299,12 @@
 
     <!-- ─── GALLERY ────────────────────────────────────────── -->
     <section class="gallery" id="gallery">
-      <div class="container">
-        <header class="section-head">
+      <div class="gallery-pin">
+        <header class="section-head container">
           <h2>Our <span class="accent">Work</span></h2>
           <p>Before &amp; afters, seasonal results, and happy lawns from around Downriver Michigan.</p>
         </header>
-        <div class="gallery-grid" id="gallery-grid">
+        <div class="gallery-grid container" id="gallery-grid">
           <figure class="gallery-item is-landscape">
             <picture><source type="image/avif" srcset="images/opt/gallery-3-480.avif 480w, images/opt/gallery-3-800.avif 800w, images/opt/gallery-3-1200.avif 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 48vw, 400px"><source type="image/webp" srcset="images/opt/gallery-3-480.webp 480w, images/opt/gallery-3-800.webp 800w, images/opt/gallery-3-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 48vw, 400px"><img src="images/opt/gallery-3-800.jpg" srcset="images/opt/gallery-3-480.jpg 480w, images/opt/gallery-3-800.jpg 800w, images/opt/gallery-3-1200.jpg 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 48vw, 400px" alt="Precision mowing stripes on an estate lawn — DoctorLawn" width="1200" height="900" loading="lazy"></picture>
             <figcaption>Signature Mowing Stripes — Downriver Michigan</figcaption>
@@ -327,7 +345,7 @@
           </figure>
           -->
         </div>
-        <div class="gallery-more">
+        <div class="gallery-more container">
           <button type="button" class="btn btn-outline" id="gallery-toggle" aria-controls="gallery-grid" aria-expanded="false">See More Results</button>
         </div>
       </div>
@@ -369,7 +387,7 @@
           <blockquote><p>“Jeff took the time to actually walk my yard and explain what was going on with the soil. Nobody else had ever done that. Completely different experience than the big companies.”</p></blockquote>
           <figcaption>Tom B.</figcaption>
         </figure>
-        <div class="quote-grid">
+        <div class="quote-rows">
           <figure class="quote">
             <blockquote><p>“The grass has never been so green in ten years! I cannot believe the difference after just one season with DoctorLawn. My neighbors keep asking what I did.”</p></blockquote>
             <figcaption>Allen Fox</figcaption>
@@ -396,10 +414,12 @@
 
     <!-- ─── CONTACT ────────────────────────────────────────── -->
     <section class="contact" id="contact">
-      <div class="container">
+      <div class="lawn" data-lawn="dusk" aria-hidden="true"><picture class="lawn-poster"><source type="image/avif" srcset="images/opt/lawn-poster-dusk-900.avif 900w, images/opt/lawn-poster-dusk-1800.avif 1800w" sizes="100vw"><img src="images/opt/lawn-poster-dusk-1800.jpg" srcset="images/opt/lawn-poster-dusk-900.jpg 900w, images/opt/lawn-poster-dusk-1800.jpg 1800w" sizes="100vw" alt="" width="1800" height="700" loading="lazy"></picture></div>
+      <div class="container" data-lawn-clear>
         <h2>Get in <span class="accent">Touch</span></h2>
         <p class="contact-lead">Have questions about your lawn? Give Jeff a text — he's happy to talk through what your yard needs.</p>
         <a class="phone-big" href="tel:+13134874949">313-487-4949</a>
+        <p class="contact-action"><a href="sms:+13134874949" class="btn btn-green btn-lg"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg><span>Text Jeff</span></a></p>
         <ul class="contact-details">
           <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:jeff@doctorlawn.com">jeff@doctorlawn.com</a></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg><span>Downriver Areas</span></li>
@@ -462,6 +482,6 @@
   </div>
 
   <script src="js/main.js" defer></script>
-  <script type="module" src="js/motion.js"></script>
+  <script type="module" src="js/motion.js" onerror="document.documentElement.classList.add('no-gl')"></script>
 </body>
 </html>
